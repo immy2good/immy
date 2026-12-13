@@ -507,3 +507,53 @@ export function CategoryBars({ labels, values, unit = "", highlight = [], every 
 }
 
 export const chartColors = C;
+
+export type Lines = { month: string[]; series: { label: string; values: number[]; tone: "s1" | "s2" | "muted" }[] };
+
+// Running totals by month for a few series on one scale, with an optional shaded stretch at the start.
+export function RunningLines({ L, unit = "%", shadeTo, shadeLabel }: { L: Lines; unit?: string; shadeTo?: string; shadeLabel?: string }) {
+  const [ref, W] = useWidth();
+  const f = frame(W, W < 480 ? 260 : 320, { l: 52, r: 14, t: 14, b: 30 });
+  const tm = L.month.map((m) => Date.parse(m + "-15T00:00:00Z")), n = tm.length;
+  const all = L.series.flatMap((s) => s.values);
+  const lo0 = Math.min(0, ...all), hi0 = Math.max(0, ...all), pad = (hi0 - lo0) * 0.06, lo = lo0 - pad, hi = hi0 + pad;
+  const X = (t: number) => f.x0 + ((t - tm[0]) / (tm[n - 1] - tm[0])) * (f.x1 - f.x0);
+  const Y = (v: number) => f.y0 - ((v - lo) / (hi - lo)) * (f.y0 - f.y1);
+  const y0 = new Date(tm[0]).getUTCFullYear(), y1 = new Date(tm[n - 1]).getUTCFullYear();
+  const every = W < 480 ? (y1 - y0 > 8 ? 3 : 2) : y1 - y0 > 12 ? 2 : 1;
+  const years: number[] = [];
+  for (let y = Math.ceil(y0 / every) * every; y <= y1; y += every) if (Date.UTC(y, 0, 1) >= tm[0]) years.push(y);
+  const color = { s1: C.s1, s2: C.s2, muted: "#8a8f98" };
+  const xs = shadeTo ? X(Date.parse(shadeTo + "-01T00:00:00Z")) : 0;
+  return (
+    <div ref={ref} className="flex flex-col gap-2">
+      <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-q-muted" aria-hidden>
+        {L.series.map((s) => (
+          <span key={s.label} className="inline-flex items-center gap-2">
+            <i className="inline-block h-[2px] w-3.5 rounded" style={{ background: color[s.tone] }} />
+            {s.label}
+          </span>
+        ))}
+      </div>
+      <Svg f={f} label={L.series.map((s) => `${s.label}: ${num(s.values[n - 1], 0)}${unit} by ${L.month[n - 1]}`).join("; ")}>
+        {shadeTo && (
+          <>
+            <rect x={f.x0} y={f.y1} width={xs - f.x0} height={f.y0 - f.y1} fill={C.shade} />
+            {shadeLabel && <T x={f.x0 + 4} y={f.y0 - 6} anchor="start" size={10.5}>{shadeLabel}</T>}
+          </>
+        )}
+        {ticks(lo, hi, 5).map((v) => (
+          <g key={v}>
+            <line x1={f.x0} x2={f.x1} y1={Y(v)} y2={Y(v)} stroke={v === 0 ? C.axis : C.grid} />
+            <T x={f.x0 - 8} y={Y(v) + 4} anchor="end">{sgn(v) + Math.abs(v) + unit}</T>
+          </g>
+        ))}
+        {years.map((y) => <T key={y} x={X(Date.UTC(y, 0, 1))} y={f.y0 + 18}>{y}</T>)}
+        {L.series.map((s) => (
+          <path key={s.label} d={line(tm.map((t, i) => [X(t), Y(s.values[i])]))} fill="none" stroke={color[s.tone]}
+            strokeWidth={s.tone === "s1" ? 2 : 1.5} strokeLinejoin="round" />
+        ))}
+      </Svg>
+    </div>
+  );
+}

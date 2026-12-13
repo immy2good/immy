@@ -12,6 +12,20 @@ export type Report = {
 
 export const reports: Report[] = [
   {
+    slug: "published-strategies-replicated",
+    title: "Six published trading strategies, replicated: one held up",
+    short: "Six published strategies, replicated",
+    date: "2026-12-13",
+    summary:
+      "A VWAP paper, three daily index classics, a Bitcoin overnight rule and an AI contest winner, each rebuilt from its own rules and tested at Pepperstone's real costs against random trades. All six made money. Only VWAP trend on the Nasdaq-100 beat luck: +278% from 2018 to mid-2023 after the spread. The contest's best leg, read once on sealed months, made almost nothing.",
+    eyebrow: "Strategy research · published claims replicated",
+    metrics: [
+      { value: "1 of 6", label: "replicated" },
+      { value: "+278%", label: "VWAP trend after Pepperstone's spread" },
+      { value: "t 0.43", label: "EURUSD mornings on sealed months" },
+    ],
+  },
+  {
     slug: "hougaard-school-run-tested",
     title: "Tom Hougaard's School Run, tested: 562 variations, no edge",
     short: "Tom Hougaard's School Run, tested",
