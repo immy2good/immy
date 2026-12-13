@@ -538,7 +538,7 @@ export function RunningLines({ L, unit = "%", shadeTo, shadeLabel }: { L: Lines;
       <Svg f={f} label={L.series.map((s) => `${s.label}: ${num(s.values[n - 1], 0)}${unit} by ${L.month[n - 1]}`).join("; ")}>
         {shadeTo && (
           <>
-            <rect x={f.x0} y={f.y1} width={xs - f.x0} height={f.y0 - f.y1} fill={C.shade} />
+            <rect x={f.x0} y={f.y1} width={Math.max(0, xs - f.x0)} height={f.y0 - f.y1} fill={C.shade} />
             {shadeLabel && <T x={f.x0 + 4} y={f.y0 - 6} anchor="start" size={10.5}>{shadeLabel}</T>}
           </>
         )}

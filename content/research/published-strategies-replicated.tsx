@@ -21,7 +21,7 @@ const terms: [string, string][] = [
   ["t", "How sure we can be the result isn't luck. Around 2 is common by chance when you test many ideas; the bar here is 3."],
   ["Random twins", "The same trades with the timing or the side moved at random: same market, same months, same hold, same costs. If the real rule can't beat them, its rule adds nothing to what the market did anyway."],
   ["Breaks even at", "How many times today's cost the rule can pay before it stops making money. Under 2 leaves little room for a worse fill."],
-  ["Sealed months", "Data from July 2023 on that the lab keeps unread, so a rule can get one honest check on months nobody tuned it on."],
+  ["Sealed months", "Data from July 2023 on that the lab keeps unread, so a rule can get one honest check on months the lab has never scored it on."],
 ];
 
 export const toc = [
@@ -43,7 +43,7 @@ export function Lede() {
       rebuilt each one from its own description, and tested it on my data with a real broker&apos;s costs and the same luck guards I
       use on my own ideas. One held up: trading the Nasdaq-100 around its VWAP, which made +278% from 2018 to mid-2023 after
       Pepperstone&apos;s spread. Four made money but not clearly more than luck. The AI contest winner&apos;s book grew, but one of its
-      three legs failed, and its best leg, tested on its own on months nobody had scored, earned almost nothing.
+      three legs failed, and its best leg, tested on its own on sealed months the lab had not read, earned almost nothing.
     </>
   );
 }
@@ -71,9 +71,9 @@ export function Body() {
           rows={[
             ["Order", "Each rule, its costs and its pass mark were written down and committed before any result was read."],
             ["Data", "Nasdaq futures one-minute bars with real volume (Databento NQ), five-minute index bars built from HistData ticks, Dow futures (YM) for the Dow, Binance Bitcoin five-minute bars, OANDA five-minute and one-minute forex candles, and HistData EURUSD ticks."],
-            ["Costs", "Pepperstone's median spread at each fill's minute, measured on its 2025-26 accounts, plus its commission on forex and overnight financing on index longs held overnight. Bitcoin pays Binance's 0.10% a side. Each author's own costs were run too, to check the published figure."],
-            ["Fills", "At the next bar after the signal, never the bar that made it. A lookahead check ran signals on data cut at random times and confirmed they matched the full run."],
-            ["Luck guard", "Each rule was set against random twins: the same trades with a random side or a random entry time, at the same costs. To replicate, it had to beat them with t above 3."],
+            ["Costs", "Pepperstone's median spread at each fill's minute, measured on its 2025-26 accounts, plus its commission on forex and financing for each night an index long is held. Bitcoin pays Binance's 0.10% a side. Where an author states costs (the VWAP paper, the AI contest), those were run too, to check the published figure; otherwise the result before costs is given."],
+            ["Fills", "Intraday signals fill at the next bar's open, never the bar that made them. The daily rules and the Bitcoin rule buy at the close that sets them off, as published; the forex rules trade on the clock. A lookahead check ran signals on data cut at random times and confirmed they matched the full run."],
+            ["Luck guard", "Each rule was set against random twins: the same trades with a random side or a random entry time, at the same costs. To replicate, the first five had to beat their twins with t above 3. The AI contest winner was judged by its own mark, set before the run: the book up with a Calmar ratio above 0.5 on unseen years, and every leg above zero."],
             ["Seal", "Everything stops at June 2023. The months since are sealed and were opened only once, for the EURUSD follow-up below."],
           ]}
         />
@@ -83,9 +83,9 @@ export function Body() {
       <Section title="The verdict, at a glance">
         <Verdict
           items={[
-            { k: "Replicated", v: "1 of 6", n: "VWAP trend on the Nasdaq-100. The other five made money on paper; none beat its random twins clearly enough." },
-            { k: "VWAP trend after costs", v: "t 3.32", n: "+278% from 2018 to June 2023 at Pepperstone's spread, against random sides on the same switch times." },
-            { k: "EURUSD mornings, sealed months", v: "t 0.43", n: "The AI contest's best leg, on 40 months nobody had scored: +0.24 bp a day after costs. Killed." },
+            { k: "Replicated", v: "1 of 6", n: "VWAP trend on the Nasdaq-100. The other five made money, but none cleared its pass mark: four didn't beat random trades clearly enough, and the contest winner lost on one leg." },
+            { k: "VWAP trend after costs", v: "t 3.32", n: "+278% from 2018 to June 2023 at Pepperstone's spread, t 3.32 by day; t 5.41 against random sides on the same switch times." },
+            { k: "EURUSD mornings, sealed months", v: "t 0.43", n: "The AI contest's best leg, on 40 sealed months the lab had not read: +0.24 bp a day after costs. Killed." },
           ]}
         />
       </Section>
@@ -111,7 +111,7 @@ export function Body() {
         </P>
         <Figure
           title="The paper's result is real, and the spread takes a big share"
-          sub="Running total, simple sum of daily results at 1x the account, by month. 2016-17 is before the paper's window. Random sides shown before costs."
+          sub="Account growth at 1x, compounded month by month from January 2016. 2016-17 is before the paper's window and lost about a fifth after costs; from 2018 the Pepperstone line grows about 3.8 times, the +278% in the text. Random sides shown before costs."
         >
           <RunningLines
             L={{
@@ -129,7 +129,8 @@ export function Body() {
         <P>
           After costs it made +10.3 bp a day (15.9 before the spread, 5.6 on it), t 3.32 across 1,383 days, and beat its random twins with
           t 5.41. It held in both halves of the window and breaks even at 2.8 times Pepperstone&apos;s spread. That meets the pass mark set
-          before the run.
+          before the run: above zero with t above 3 by day, beating random sides with t above 3, and above zero in both 2018 to 2020 and 2021
+          to June 2023.
         </P>
         <Figure title="It earns in volatile, trending years and idles in quiet ones" sub="Each year's total after Pepperstone's spread, % of the account at 1x. 2023 is January to June.">
           <CategoryBars
@@ -151,7 +152,7 @@ export function Body() {
         <Chips items={[{ label: "3 rules", tone: "plain" }, { label: "0 replicated", tone: "fail" }, { label: "Turnaround Tuesday came closest", tone: "plain" }]} />
         <P>
           Three mean-reversion rules that trading blogs and books have tested for decades. All three buy weakness at the close and hold for
-          a day or a few, longs only. I pooled each one over five indices (US500, NAS100, Dow, DAX and FTSE) from 2016 to June 2023, to give
+          a day or a few, longs only. I pooled each one over five indices (US500, NAS100, Dow, DAX and FTSE) from 2016 to June 2023 (US500 and NAS100 to April 2023, where my bars thin out), to give
           it as many trades as the data allows.
         </P>
         <Bullets
@@ -161,7 +162,7 @@ export function Body() {
             <><strong>Turnaround Tuesday.</strong> Buy at Monday&apos;s close after a down Monday; sell at Tuesday&apos;s close.</>,
           ]}
         />
-        <P>Costs were the spread at the closing minute plus a night&apos;s financing at the policy rate plus 2.5%. The twins bought random closes in the same market and year and held them as long.</P>
+        <P>Costs were the spread at the closing minute plus financing for each night held, at the US policy rate plus 2.5% a year. The twins bought random closes in the same market and year and held them as long.</P>
         <StatsTable
           table={{
             head: ["Rule", "Trades", "After costs", "Winners", "Twins", "t against twins"],
@@ -203,17 +204,17 @@ export function Body() {
           table={{
             head: ["September 2017 to June 2023", "Trades", "Per trade", "Winners", "t"],
             rows: [
-              ["Before costs", "177", "+96.3 bp", "60%", ""],
-              ["After Binance's 0.10% a side", "177", "+76.3 bp", "60%", "2.25"],
-              ["Random overnight longs, same hold", "", "+38.8 bp", "", ""],
+              ["Before costs", "177", "+96.3 bp", "", ""],
+              ["After Binance's 0.10% a side", "177", "+76.3 bp", "61%", "2.25"],
+              ["Random longs, same hold, same year", "", "+38.8 bp", "", ""],
               ["Edge over random longs", "", "+55.4 bp", "", "1.56"],
             ],
           }}
         />
         <P>
           On the article&apos;s own out-of-sample stretch (to June 2023 here) it made +45% before costs with an 8.9% drawdown, close to
-          the claim. But random overnight longs made about 40% of the rule&apos;s average, and the same nights without the 10-day-high
-          filter made +40 bp a trade. Most of the result is Bitcoin rising overnight in those years; the filter&apos;s own edge is not
+          the claim. But random longs with the same hold, started at any time in the same year, made about 40% of the rule&apos;s average, and the same nights without the 10-day-high
+          filter made +40 bp a trade. Much of the result is Bitcoin rising in those years; the filter&apos;s own edge is not
           clear of luck.
         </P>
       </Section>
@@ -227,7 +228,7 @@ export function Body() {
         </P>
         <Bullets
           items={[
-            <><strong>Yen long.</strong> Buy USDJPY from 09:30 to 09:55 Tokyo on gotobi days (the 5th, 10th, 15th, 20th, 25th and 30th, when Japanese firms settle in dollars).</>,
+            <><strong>Yen long.</strong> Buy USDJPY from 09:30 to 09:55 Tokyo on gotobi days (the 5th, 10th, 15th, 20th, 25th and 30th, or the Friday before one that falls on a weekend, when Japanese firms settle in dollars).</>,
             <><strong>Yen short.</strong> Sell USDJPY from 09:55 to 10:30 Tokyo on the same days.</>,
             <><strong>EURUSD short.</strong> Sell EURUSD from 09:00 to 13:00 London every weekday.</>,
             <><strong>Risk.</strong> Stops at 0.5% and 1%, sizes set by each leg&apos;s volatility, and a switch that pauses a leg while its recent results are below zero.</>,
@@ -249,8 +250,8 @@ export function Body() {
           }}
         />
         <P>
-          The book grew at both cost levels, and it breaks even at about 2.5 times Pepperstone&apos;s costs. But the pass mark, set
-          before the run, needed every leg above zero on the unseen years, and the 25-minute yen long lost at both cost levels; it has been
+          The book grew at both cost levels, and it breaks even at about 2.25 to 2.9 times Pepperstone&apos;s costs. But the pass mark, set
+          before the run, needed the book up with a Calmar above 0.5 and every leg above zero on the unseen years, and the 25-minute yen long lost at both cost levels; it has been
           below zero since 2022. The other two legs carried it: after Pepperstone&apos;s costs the yen short made +1.8 bp a trade and the EURUSD short
           +2.5 bp (t 2.95 and 3.24 at the contest&apos;s costs). It also runs at about 17 times leverage on the yen long, and its
           windows were picked by an AI after many tries on 2012 to 2020, the best of four contestants. So: not replicated, and not something to trade as published.
@@ -328,11 +329,11 @@ export function Body() {
             <><strong>Most published figures reproduce.</strong> All six made money on my data, and the VWAP and Bitcoin rules came close to their authors&apos; numbers. The trouble is rarely the arithmetic.</>,
             <><strong>Making money isn&apos;t the same as having an edge.</strong> Indices and Bitcoin rose in these years. A rule that buys them often makes money for that reason alone, and only random twins show how much of the result is the rule.</>,
             <><strong>Charge the real spread.</strong> The VWAP rule lost more than half its paper return to Pepperstone&apos;s spread and next-bar fills, and the EURUSD short lost nearly all of its sealed-month gain to commission.</>,
-            <><strong>Years someone chose on don&apos;t judge.</strong> The EURUSD short looked like t 4.3 on years already seen and was t 0.4 on years nobody had. That is why the lab keeps sealed months and spends them once.</>,
+            <><strong>Years someone chose on don&apos;t judge.</strong> The EURUSD short looked like t 4.3 on 2016 to mid-2023, years already looked at, and was t 0.4 on the sealed months after them. That is why the lab keeps sealed months and spends them once.</>,
           ]}
         />
         <p className="mt-2 border-t border-q-line pt-5 text-[13px] leading-[1.6] text-q-muted">
-          Data: Databento NQ and YM one-minute bars; HistData and Dukascopy ticks; Binance BTCUSDT five-minute bars; OANDA forex candles.
+          Data: Databento NQ and YM one-minute bars; HistData ticks (Dukascopy on a few DAX months); Binance BTCUSDT five-minute bars; OANDA forex candles.
           Costs from Pepperstone UK&apos;s recorded spreads, 2025-26. Rules from the authors&apos; own paper, articles and code. Every rule
           and pass mark was written down before it was tested. Research, not financial advice: past results don&apos;t promise future ones.
         </p>
