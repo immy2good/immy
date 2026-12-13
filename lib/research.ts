@@ -17,7 +17,7 @@ export const reports: Report[] = [
     short: "Six published strategies, replicated",
     date: "2026-12-13",
     summary:
-      "A VWAP paper, three daily index classics, a Bitcoin overnight rule and an AI contest winner, each rebuilt from its own rules and tested at Pepperstone's real costs against random trades. All six made money. Only VWAP trend on the Nasdaq-100 beat luck: +278% from 2018 to mid-2023 after the spread. The contest's best leg, read once on sealed months, made almost nothing.",
+      "A VWAP paper, three daily index classics, a Bitcoin overnight rule and an AI contest winner, each rebuilt from its own rules and tested at real broker costs against random trades. All six made money. Only VWAP trend on the Nasdaq-100 beat luck: +278% from 2018 to mid-2023 after the spread. The contest's best leg, read once on sealed months, made almost nothing.",
     eyebrow: "Strategy research · published claims replicated",
     metrics: [
       { value: "1 of 6", label: "replicated" },

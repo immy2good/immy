@@ -72,7 +72,7 @@ export function Body() {
             ["Order", "Each rule, its costs and its pass mark were written down and committed before any result was read."],
             ["Data", "Nasdaq futures one-minute bars with real volume (Databento NQ), five-minute index bars built from HistData ticks, Dow futures (YM) for the Dow, Binance Bitcoin five-minute bars, OANDA five-minute and one-minute forex candles, and HistData EURUSD ticks."],
             ["Costs", "Pepperstone's median spread at each fill's minute, measured on its 2025-26 accounts, plus its commission on forex and financing for each night an index long is held. Bitcoin pays Binance's 0.10% a side. Where an author states costs (the VWAP paper, the AI contest), those were run too, to check the published figure; otherwise the result before costs is given."],
-            ["Fills", "Intraday signals fill at the next bar's open, never the bar that made them. The daily rules and the Bitcoin rule buy at the close that sets them off, as published; the forex rules trade on the clock. A lookahead check ran signals on data cut at random times and confirmed they matched the full run."],
+            ["Fills", "Intraday signals fill at the next bar's open, never the bar that made them. The daily rules and the Bitcoin rule buy at the close that sets them off, as published; the forex rules trade on the clock. For the first five, a lookahead check ran signals on data cut at random times and confirmed they matched the full run."],
             ["Luck guard", "Each rule was set against random twins: the same trades with a random side or a random entry time, at the same costs. To replicate, the first five had to beat their twins with t above 3. The AI contest winner was judged by its own mark, set before the run: the book up with a Calmar ratio above 0.5 on unseen years, and every leg above zero."],
             ["Seal", "Everything stops at June 2023. The months since are sealed and were opened only once, for the EURUSD follow-up below."],
           ]}
@@ -205,9 +205,9 @@ export function Body() {
             head: ["September 2017 to June 2023", "Trades", "Per trade", "Winners", "t"],
             rows: [
               ["Before costs", "177", "+96.3 bp", "", ""],
-              ["After Binance's 0.10% a side", "177", "+76.3 bp", "61%", "2.25"],
-              ["Random longs, same hold, same year", "", "+38.8 bp", "", ""],
-              ["Edge over random longs", "", "+55.4 bp", "", "1.56"],
+              ["After Binance's 0.10% a side", "177", "+76.3 bp", "60.5%", "2.25"],
+              ["Random longs, same hold, any time in the same year", "", "+38.8 bp", "", ""],
+              ["Edge over random longs, trade by trade", "", "+55.4 bp", "", "1.56"],
             ],
           }}
         />
@@ -235,7 +235,7 @@ export function Body() {
           ]}
         />
         <P>
-          I scored it on 2021 to June 2023, the part of their test window before my seal, at their costs (0.1 pip and $3.50 a lot) and at
+          I scored it on their training years, 2012 to 2020, and on 2021 to June 2023, the part of their test window before my seal, at their costs (0.1 pip and $3.50 a lot) and at
           Pepperstone&apos;s (its Razor spread and $7 a lot):
         </P>
         <StatsTable
@@ -291,7 +291,7 @@ export function Body() {
         <P>
           On the sealed months it made +0.24 bp a day after costs over 850 trades, t 0.43, and +0.21 on OANDA&apos;s prices. Before costs
           it made about a third of what it made before, and the commission took nearly all of that. It breaks even at 1.35 times
-          today&apos;s cost. Much of the contest&apos;s unseen-years result came from 2022, the dollar&apos;s big year. The idea is
+          today&apos;s cost. In my rebuild of the contest, 2022, the dollar&apos;s big year, gave about 60% of what this leg made on 2021 to mid-2023. The idea is
           closed, and its sealed months are spent: no other exit or filter on these mornings gets to see them.
         </P>
         <P>
