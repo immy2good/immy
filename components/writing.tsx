@@ -5,14 +5,14 @@ const items = [
   {
     kicker: "TradingView · 2014 →",
     title: "Published scripts + ideas",
-    detail: "243 ideas, 11 scripts and 1.6K followers since December 2014",
+    detail: "245 ideas, 11 scripts and 1.7K followers since December 2014",
     href: "https://www.tradingview.com/u/iTradeAIMS/",
     img: { src: "/images/tradingview-idea.webp", alt: "A published iTradeAIMS idea on TradingView", cls: "w-32 aspect-video" },
   },
   {
     kicker: "YouTube",
     title: "iTradeAIMS channel",
-    detail: "539 videos, 4.67K subscribers. Most watched: How to Count Elliott Wave within 10 Seconds, 128K views",
+    detail: "557 videos, 4.68K subscribers. Most watched: How to Count Elliott Wave within 10 Seconds, 128K views",
     href: "https://www.youtube.com/@iTradeAIMS",
     img: { src: "/images/youtube-popular.webp", alt: "Most watched videos on the iTradeAIMS YouTube channel", cls: "w-32 aspect-video" },
   },
