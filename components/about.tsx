@@ -2,7 +2,7 @@ const timeline = [
   { year: "Earlier", role: "Operations", detail: "Marble processing, flour milling, cold storage" },
   { year: "2011 →", role: "Founder, iTradeAIMS", detail: "21 indicators, 8 EAs, 3,000+ customers" },
   { year: "2014 →", role: "TradingView author", detail: "Publishing Pine Script tools and ideas" },
-  { year: "BrumByte", role: "ChartBridge · domain lead", detail: "TradingView → MetaTrader bridge; owned the MT4/MT5 EAs" },
+  { year: "ChartBridge", role: "Trading domain lead · MQL4/MQL5 developer", detail: "Live TradingView → MetaTrader bridge; owned the MT4/MT5 EAs and MetaTrader integration" },
   { year: "Now", role: "AI agent engineering", detail: "AIMStack, baton relay, MCP support automation" },
 ];
 

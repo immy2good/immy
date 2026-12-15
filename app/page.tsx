@@ -4,6 +4,7 @@ import { Ticker } from "@/components/ticker";
 import { AgentLog } from "@/components/agent-log";
 import { Projects } from "@/components/projects";
 import { BananaBand } from "@/components/banana-band";
+import { LiveProducts } from "@/components/live-products";
 import { About } from "@/components/about";
 import { Stack } from "@/components/skills";
 import { Writing } from "@/components/writing";
@@ -21,6 +22,7 @@ export default function Portfolio() {
         <AgentLog />
         <Projects />
         <BananaBand />
+        <LiveProducts />
         <About />
         <Stack />
         <Writing />
