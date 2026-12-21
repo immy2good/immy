@@ -116,7 +116,7 @@ export function EquityRace({ D }: { D: EquityData }) {
     tx(svg, Math.min(X(ts[i]) + 8, W - R + 4), Y(D.eq[i]) - 8, sgn(D.eq[i]) + "R", { fill: C.fg, "font-size": 13 });
     tx(svg, Math.min(X(ts[i]) + 8, W - R + 4), Y(D.tw[i]) + 15, sgn(D.tw[i]) + "R", { fill: C.s2 });
     tx(svg, L + 4, 12, `${D.dt[i]} · trade ${(i + 1).toLocaleString("en-GB")}`);
-  }, 6000, [], true);
+  }, 5000, [], true);
   return (
     <div className="flex flex-col gap-3">
       <svg ref={ref} width="100%" role="img" aria-label="Running total of 1,029 trades from 2011 to 2015 rising to 145R after costs, against about 16R for random entries" className="block" />
@@ -175,7 +175,7 @@ export function TradeReplay({ trades }: { trades: Trade[] }) {
       }
       tx(svg, xe + 4, Y(e.entry) + (e.side === "buy" ? -8 : 16), (e.side === "buy" ? "Buy " : "Sell ") + e.entry.toFixed(1), { fill: C.s1, stroke: C.card, "stroke-width": 4, "paint-order": "stroke" });
       msg = `${e.side === "buy" ? "Long" : "Short"} from ${e.entry.toFixed(1)} at ${e.entry_t} UTC, stop ${e.sl.toFixed(1)}: 1R is ${Math.abs(e.entry - e.sl).toFixed(1)} points.`;
-      if (beOn) msg = "+1R reached: the stop moves to the entry price, so the trade can no longer lose.";
+      if (beOn) msg = "+1R reached: the stop moves to the entry price, so a return to entry now costs about nothing.";
       if (now > e.tx) {
         const r = e.r, col = r > 0 ? C.up : r < 0 ? C.dn : C.fg, xx = X(xi(e.tx));
         el("circle", { cx: xx, cy: Y(e.exit), r: 7, fill: "none", stroke: col, "stroke-width": 2.5 }, svg);
@@ -190,10 +190,9 @@ export function TradeReplay({ trades }: { trades: Trade[] }) {
     }
     tx(svg, L + 4, 12, `${e.day}, 5-minute DAX, times UTC`, { fill: C.fg });
     setCap(msg);
-  }, 5500, [cur]);
+  }, 5000, [cur]);
   const pick = (i: number) => {
     setCur(i);
-    requestAnimationFrame(() => play());
   };
   return (
     <div className="flex flex-col gap-3">
@@ -261,11 +260,10 @@ export function LuckTest({ H, best, p50, p95 }: { H: LuckHist; best: number; p50
 // Horizontal bars that grow when they come into view.
 export function GrowBars({ rows, max }: { rows: { label: string; value: number; text: string; tone?: "s1" | "s2" | "up" | "dn" | "muted" }[]; max: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(true);
+  const [on, setOn] = useState(false);
   useEffect(() => {
     const box = ref.current;
-    if (!box || reduced()) return;
-    setOn(false);
+    if (!box || reduced() || typeof IntersectionObserver === "undefined") return setOn(true);
     const io = new IntersectionObserver((es) => {
       if (es[0].isIntersecting) {
         io.disconnect();

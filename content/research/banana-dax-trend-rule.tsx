@@ -24,7 +24,7 @@ export const toc = [
 export function Lede() {
   return (
     <>
-      After about 188 tests of my Banana EA's ideas on the DAX that all failed, one shape of the idea, picked from 2.3 million settings, was frozen
+      After about 188 tests of my Banana EA's ideas, none of which held up, one shape of the idea, picked from 2.3 million settings, was frozen
       and tested once on five years of data no test had read. It made money after costs in every one of those years and beat random entries.
       Its score is still under the bar I set for calling something real, so this is a lead, not a proven edge.
     </>
@@ -61,14 +61,14 @@ export function Body() {
       <Section id="before" title="What came before: a long run of Banana tests that failed">
         <P>
           Banana is my own EA. I have traded the DAX on the 5-minute chart since 2012, and I have tested Banana in my lab more than any
-          other idea: about 188 recorded tests before this one. Every one failed. That history is why this result is held to a high bar:
+          other idea: about 188 recorded tests before this one, on the DAX and other markets. None held up: each was killed or did not survive a stricter look. That history is why this result is held to a high bar:
           the more often an idea is tried, the more likely one try looks good by luck.
         </P>
         <Steps
           items={[
             {
               title: "The EA as it ships, on the 5-minute DAX",
-              text: "It passed at t 3.00 on the years it was tuned on. On years it had not been tuned on it was positive in most years but far too small to trade: the pass was mostly the tuning. Run on real ticks instead of a one-minute model, it lost money.",
+              text: "It passed at t 3.00 on the months it was tuned on. On years it had not been tuned on it was positive in most years but far too small to trade: the pass was mostly the tuning. Run on real ticks instead of a one-minute model, it lost money.",
             },
             {
               title: "Other charts: 1-minute, 15-minute, hourly, 4-hour",
@@ -161,22 +161,23 @@ export function Body() {
               ["Average a trade", "+0.125R", "+0.141R"],
               ["Compounded at 1% per R", "+525%", "+262%"],
               ["Profit factor", "1.27", "1.30"],
-              ["Beats luck?", "No: p 0.139, PBO 0.57", "Yes, at t 2.21 over random twins"],
+              ["Beats luck?", "No: p 0.139, PBO 0.57", "Cleared its mark: t 2.21 over random twins (bar 3)"],
             ],
           }}
         />
         <P>
           The optimiser&apos;s report and the real test can look alike on the surface; what differs is what stands behind them. This time the
-          unseen years held up. Usually they don&apos;t. The shipped Banana EA, tested on the years it was tuned on, passed at t 3.00; on years it
-          had not been tuned on it shrank to too little to trade. Modelling matters as much: tested on one-minute OHLC bars (the
-          path MT5's "1 minute OHLC" mode guesses inside each bar), the 5-minute DAX made +0.078R a trade; on real ticks it made −0.032R.
+          unseen years held up. Usually they don&apos;t. The shipped Banana EA, tested on the months it was tuned on, passed at t 3.00; on years it
+          had not been tuned on it shrank to too little to trade. Modelling matters as much: in my lab's port of the EA, filling
+          trades on one-minute OHLC bars (the path MT5's "1 minute OHLC" mode guesses inside each bar) gave +0.078R a trade on the
+          5-minute DAX; on real ticks it made −0.032R.
         </P>
         <Bullets
           items={[
             <><strong>Every try is counted.</strong> An optimiser shows the winner and forgets the 2.3 million it beat; the luck test judges the whole search.</>,
             <><strong>Years kept aside.</strong> The rule is frozen before it meets data it was not chosen on, and that data is read once.</>,
             <><strong>Random twins.</strong> Each trade is compared with random entries in the same month and hour, so a rising market can&apos;t pass as skill.</>,
-            <><strong>Real costs and paths.</strong> The broker&apos;s spread by minute of the day, swap, and prices built from ticks, not a guessed path inside each bar.</>,
+            <><strong>Real costs.</strong> The broker&apos;s spread by minute of the day and swap, on one-minute bars built from ticks.</>,
           ]}
         />
       </Section>
@@ -210,7 +211,7 @@ export function Body() {
             { label: "2015", value: 52.12, text: "+52.1R" },
           ]}
         />
-        <P>2011 made +0.04R a trade, close to the cost of trading. At 1% of equity per R the account figures were:</P>
+        <P>2011 was thin at +0.04R a trade. At 1% of equity per R the account figures were:</P>
         <StatsTable
           table={{
             head: ["Figure", "Value"],
@@ -272,8 +273,9 @@ export function Body() {
         <Bullets
           items={[
             <><strong>The score is below the bar.</strong> t 2.51 clears this test&apos;s mark but not the lab&apos;s t 3 for a proven edge.</>,
-            <><strong>It was the pick of 2.3 million, after 188 failed tests.</strong> Holding up on new years is real evidence, but one read cannot be repeated: those years are now spent.</>,
+            <><strong>It was the pick of 2.3 million, after about 188 tests that did not hold up.</strong> Holding up on new years is real evidence, but one read cannot be repeated: those years are now spent.</>,
             <><strong>One data feed.</strong> 2011 to 2015 come from one tick source, with no second feed to cross-check.</>,
+            <><strong>Not scored on real ticks.</strong> Fills are modelled on one-minute bars at the order price. For the shipped EA, moving to real ticks cost about 0.11R a trade, close to this rule&apos;s +0.141R.</>,
             <><strong>Mostly longs.</strong> Shorts made +0.03R a trade.</>,
             <><strong>Modelled costs.</strong> The spread is today&apos;s Pepperstone profile by minute of the day, applied to 2011 to 2015. The spreads of those years and slippage on stop orders in fast markets are not modelled.</>,
           ]}
