@@ -258,7 +258,7 @@ export function LuckTest({ H, best, p50, p95 }: { H: LuckHist; best: number; p50
 }
 
 // Horizontal bars that grow when they come into view.
-export function GrowBars({ rows, max }: { rows: { label: string; value: number; text: string; tone?: "s1" | "s2" | "up" | "dn" | "muted" }[]; max: number }) {
+export function GrowBars({ rows, max, wide }: { rows: { label: string; value: number; text: string; tone?: "s1" | "s2" | "up" | "dn" | "muted" }[]; max: number; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -277,7 +277,7 @@ export function GrowBars({ rows, max }: { rows: { label: string; value: number; 
   return (
     <div ref={ref} className="flex flex-col gap-2.5">
       {rows.map((r) => (
-        <div key={r.label} className="grid grid-cols-[4.5em_minmax(0,1fr)_6.5em] items-center gap-3 text-[14px]">
+        <div key={r.label} className={`grid items-center gap-3 text-[14px] ${wide ? "grid-cols-[8.5em_minmax(0,1fr)_5em]" : "grid-cols-[4.5em_minmax(0,1fr)_6.5em]"}`}>
           <span className="text-q-body2">{r.label}</span>
           <div className="relative h-6 overflow-hidden rounded-md bg-q-inset">
             <div className="absolute inset-y-0 left-0 rounded-md transition-[width] duration-1000 ease-out motion-reduce:transition-none"
