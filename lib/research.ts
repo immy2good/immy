@@ -12,6 +12,20 @@ export type Report = {
 
 export const reports: Report[] = [
   {
+    slug: "lab-vs-metatrader-tradingview",
+    title: "Beyond the backtest: MetaTrader and TradingView show the profit. My lab shows the proof.",
+    short: "The lab next to MetaTrader and TradingView",
+    date: "2026-12-21",
+    summary:
+      "How my research lab tests a trading rule, step by step, set beside the MetaTrader 4 and MetaTrader 5 strategy testers and TradingView's Strategy Tester. The testers replay a rule well, and in several ways better than I do. What they do not do is count how many settings were tried before the good one turned up. With a live luck simulation, a fill replay inside one bar and a side-by-side table.",
+    eyebrow: "Methods · how the lab works",
+    metrics: [
+      { value: "898,604", label: "settings scored, every one counted" },
+      { value: "13", label: "rules through the first door" },
+      { value: "0", label: "proven for money so far" },
+    ],
+  },
+  {
     slug: "banana-dax-trend-rule",
     title: "A DAX trend rule held up on five unseen years, but it is a lead, not an edge",
     short: "Banana DAX trend rule",
