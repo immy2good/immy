@@ -26,7 +26,7 @@ export function Lede() {
   return (
     <>
       MetaTrader 4, MetaTrader 5 and TradingView replay a rule over past prices and report the profit. They do that well, and in several ways
-      better than I do. What none of them does is count how many settings you tried before you found the good one. This page shows how my lab
+      better than I do. What none of them does is mark the best result down for how many settings were tried before it. This page shows how my lab
       works, step by step, and where each tool is ahead.
     </>
   );
@@ -51,7 +51,7 @@ export function Body() {
           </Figure>
           <Verdict
             items={[
-              { k: "Settings my lab has scored", v: "898,604", n: "every one counted in a single ledger" },
+              { k: "Settings in the hunt's ledger", v: "898,604", n: "plus 2.3 million in one DAX screen, judged by its own luck test" },
               { k: "Through the first door", v: "13", n: "rules allowed into forward scoring" },
               { k: "Proven for money", v: "0", n: "so far; that door needs years of new months" },
             ]}
@@ -140,7 +140,7 @@ export function Body() {
 
       <Section id="twins" title="A rising curve needs something to be compared with">
         <P>
-          A tester reports the blue line. In a market that drifted up, plenty of long-only rules draw a blue line like it. So every trade in
+          A MetaTrader report shows the blue line. In a market that drifted up, plenty of long-only rules draw a blue line like it. So every trade in
           my lab gets ten random twins: same market, same side, same stop and exits, entered at a random moment in the same month and hour.
           If the rule only rode the drift, its twins do just as well. The gap between the two lines is the part that timing earned.
         </P>
@@ -188,7 +188,7 @@ export function Body() {
       <Section id="table" title="Side by side">
         <P>
           My reading of each vendor&apos;s own documentation and of my lab&apos;s code, December 2026. Strong, partial and missing are my
-          labels, not scores.
+          labels, not scores, and missing includes anything the documentation does not describe.
         </P>
         <CompareTable />
       </Section>
@@ -218,7 +218,7 @@ export function Body() {
           wide
           max={lg(898604)}
           rows={[
-            { label: "Settings scored", value: lg(898604), text: "898,604", tone: "muted" },
+            { label: "Settings in ledger", value: lg(898604), text: "898,604", tone: "muted" },
             { label: "Tests registered", value: lg(393), text: "393", tone: "muted" },
             { label: "Hypotheses", value: lg(155), text: "155", tone: "muted" },
             { label: "Rules catalogued", value: lg(80), text: "80", tone: "muted" },
@@ -228,7 +228,8 @@ export function Body() {
           ]}
         />
         <P>
-          Bar lengths are on a log scale; counts are from the lab&apos;s ledger, registry and catalogue on 21 December 2026. Thirteen older
+          Bar lengths are on a log scale; counts are from the lab&apos;s ledger, registry and catalogue on 21 December 2026. The ledger
+          covers the edge hunt; the 2.3 million settings of the Banana DAX screen were judged by their own luck test and are not in it. Thirteen older
           rules passed the first door when they were screened again on the certified kit. Nine of them are being scored forward so far, on
           months that had not happened when they were frozen. None has passed the money door, which needs t above 3 on data no search chose
           the rule on. For a modest real edge that takes years of forward months.

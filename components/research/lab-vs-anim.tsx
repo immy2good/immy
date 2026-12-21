@@ -92,7 +92,7 @@ export function LuckSim() {
   const cv = useRef<HTMLCanvasElement>(null);
   const [n, setN] = useState(1000);
   const [seed, setSeed] = useState(7);
-  const [cap, setCap] = useState<{ phase: number; tin: number; tout: number; rin: number; rout: number }>({ phase: 2, tin: 0, tout: 0, rin: 0, rout: 0 });
+  const [cap, setCap] = useState<{ phase: number; tin: number; tout: number; rin: number; rout: number }>({ phase: -1, tin: 0, tout: 0, rin: 0, rout: 0 });
   const first = useRef(true);
 
   useEffect(() => {
@@ -300,12 +300,12 @@ export function LuckSim() {
 
 type Step = { t: string; d: string; l: string; o: string; v: keyof typeof scenes };
 const STEPS: Step[] = [
-  { v: "kit", t: "Test the tester first", d: "Before anything is judged, fake edges of known size are planted in worthless rules made from real prices. The judging code runs unchanged and I count what it catches and what slips through.", l: "A certificate, measured again after any change to the judging code. No certificate, no verdicts.", o: "The tester is assumed correct. There is no report of what size of edge it could or could not detect." },
+  { v: "kit", t: "Test the tester first", d: "Before anything is judged, fake edges of known size are planted in worthless rules made from real prices. The judging code runs unchanged and I count what it catches and what slips through.", l: "A certificate, measured again after any change to the judging code. No certificate, no verdicts.", o: "Not described. I found no report of what size of edge a tester could or could not detect." },
   { v: "seal", t: "Hold data back, physically", d: "Prices come from recorded ticks. Everything from 1 July 2023 on is sealed: it is not on the disk the search runs on. The earlier years are split again into a find half and a locked check half.", l: "A script cannot peek at sealed years, because the files are not there. Every opening of held-back data is logged.", o: "All history is available to every run. MetaTrader 5 can reserve the last part as a forward period; nothing stops you rerunning it." },
   { v: "write", t: "Write it down before the test", d: "The rule in plain words, the exact settings to be tried and the pass mark are committed and pushed before a single trade is scored. A registry is checked first so the same test is never quietly run twice.", l: "155 hypotheses and 393 registered tests so far. The judge refuses a family that was scored before it was declared.", o: "Nothing asks what you expected. You can change the rule after seeing the result as often as you like." },
   { v: "cost", t: "Charge what the broker charges", d: "Each trade pays the broker's measured spread for that minute of the day, commission, and the overnight swap for the nights it is held. A fill is a price an order could really have had.", l: "Spread by minute of day as a fraction of price, swaps by date where I have them. A stress run uses the worst tenth of spreads.", o: "MetaTrader 5 on real ticks carries the true bid and ask and can delay orders. MetaTrader 4 uses one spread per test. TradingView describes commission and slippage settings." },
-  { v: "twin", t: "Compare with random twins", d: "Every trade gets ten random twins with the same market, side and holding time. A second judge compares the rule with the market's own drift. The lower of the two scores is the one that counts.", l: "A rule must beat chance entries, not just make money. Long-only rules in a rising market get no free pass.", o: "Reports show profit, drawdown, profit factor and Sharpe for the rule alone. There is no random benchmark." },
-  { v: "luck", t: "Judge the whole search at once", d: "Every setting that was tried stays in the result. The luck test reshuffles the days thousands of times and asks how good the best of that many worthless settings would look. A ledger counts every setting since the first round.", l: "898,604 settings counted so far. A family passes only if its best beats the best of luck nine times in ten.", o: "The optimiser sorts passes by profit or another criterion. The number of passes tried does not change how the top one is reported." },
+  { v: "twin", t: "Compare with random twins", d: "Every trade gets ten random twins with the same market, side and holding time. A second judge compares the rule with the market's own drift. The lower of the two scores is the one that counts.", l: "A rule must beat chance entries, not just make money. Long-only rules in a rising market get no free pass.", o: "MetaTrader reports the rule alone. TradingView adds a buy-and-hold line. None has a random-entry benchmark." },
+  { v: "luck", t: "Judge the whole search at once", d: "Every setting that was tried stays in the result. The luck test reshuffles the days thousands of times and asks how good the best of that many worthless settings would look. A ledger counts every setting since the first round.", l: "898,604 settings in the hunt's ledger so far. A family passes only if its best beats the best of luck nine times in ten.", o: "The optimiser lists the passes of a run and sorts them by profit or another criterion. The number tried does not change how the top one is reported." },
   { v: "read", t: "One read of unseen data", d: "A rule that survives is frozen, then run once on data it has never touched. The read is recorded. There is no second attempt with a tweak: a changed rule is the same idea and the data is spent.", l: "One read per idea, logged before it opens, with the pass mark already written.", o: "MetaTrader 5's forward test reruns the top 10% or 25% of passes on the later period. A useful check, though you may still choose among them." },
   { v: "fwd", t: "Then wait for months that have not happened", d: "A pass at the first door earns forward scoring only: the frozen rule is scored on new months as they arrive. Small real money may start after three good forward months. Proof, and any claim, needs the money door.", l: "13 rules through the first door, 9 of them scored forward so far. None through the money door yet. For a modest edge that takes years.", o: "You can run an EA on a demo account or paper trade on TradingView. That is your own discipline; the tester does not ask for it." },
 ];
@@ -490,7 +490,10 @@ export function Pipeline() {
       const tick = () => {
         const p = (performance.now() - t0) / hold;
         setProgress(Math.min(1, p));
-        if (p >= 1) setCur((c) => (c + 1) % STEPS.length);
+        if (p >= 1) {
+          if (cur + 1 < STEPS.length) setCur(cur + 1);
+          else setAuto(false);
+        }
         else timer = window.setTimeout(tick, 80);
       };
       tick();
@@ -519,7 +522,7 @@ export function Pipeline() {
           </button>
         ))}
       </div>
-      <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-q-edge bg-q-card p-[clamp(14px,2vw,20px)]">
+      <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-q-edge bg-q-card p-[clamp(14px,2vw,20px)] md:min-h-[500px]">
         <svg ref={svg} viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid meet" className="block h-[190px] w-full" role="img" aria-label={`Diagram: ${s.t}`} />
         <h3 className="text-[20px] font-bold tracking-[-0.015em]">{cur + 1}. {s.t}</h3>
         <p className="text-[15.5px] leading-[1.65] text-q-body2">{s.d}</p>
@@ -578,7 +581,7 @@ const BAR = (() => {
   const zig = minutes.map(([t, p], i) => [t, Math.max(Ll, Math.min(Hh, p + (i % 6 < 3 ? 0.28 : -0.28) * rz()))] as Pt);
   const modes: { n: string; p: Pt[]; sp: null | number | "var" | "min"; c: string; note: string }[] = [
     { n: "TradingView, default", p: dense(walk(O, Hh, Ll, Cc, 0, 1)), sp: null, note: "A guess from four prices", c: "It sees four prices. The open is nearer the low, so by its documented rule it assumes open, low, high, close. The stop is touched first." },
-    { n: "TradingView, bar magnifier", p: minutes, sp: null, note: "Lower-timeframe bars, each still guessed", c: "On a Premium plan it reads one-minute bars inside the bar, each still walked by the same four-price rule. Now the rise comes first." },
+    { n: "TradingView, bar magnifier", p: minutes, sp: null, note: "Lower-timeframe bars, each still guessed", c: "On a Premium plan it reads lower-timeframe bars inside the bar (30-second ones on a five-minute chart; drawn here as one-minute), each still only four prices. Now the rise comes first." },
     { n: "MetaTrader 4, every tick", p: zig, sp: 0.5, note: "Made-up ticks, one fixed spread", c: "It makes up ticks that thread through the smallest bars it holds. With one-minute history the order comes out right. Prices are bid only, with one fixed spread for the whole test." },
     { n: "MetaTrader 5, real ticks", p: truth, sp: "var", note: "Recorded ticks, real bid and ask", c: "It replays the ticks the broker recorded, with the real bid and ask and the spread of that moment. This is the finest view of the four, and it can delay your orders too." },
     { n: "My lab", p: minutes, sp: "min", note: "One-minute bars from ticks, spread by minute", c: "One-minute bars built from recorded ticks, charged the broker's measured spread for that minute of the day. Coarser than MetaTrader 5's real ticks; the care goes into costs and into judging the result." },
@@ -643,7 +646,7 @@ export function BarFill() {
       el("path", { d: line(pts), fill: "none", stroke: C.fg, "stroke-width": 2.2, "stroke-linejoin": "round" }, sv);
       const [lt, lp] = pts[pts.length - 1];
       el("circle", { cx: X(lt), cy: Y(lp), r: 5, fill: C.fg }, sv);
-      tx(sv, X(0) + 4, T - 10, m.note, { fill: C.fg });
+      if (W > 560 || !m.sp) tx(sv, X(0) + 4, T - 10, m.note, { fill: C.fg });
       const done = n >= hi ? out : 0;
       if (done) {
         const col = done > 0 ? C.up : C.dn;
@@ -721,9 +724,9 @@ const ROWS: [number, string, Cell, Cell, Cell, Cell][] = [
   [4, "Parameter optimiser", [2, "Full grid or genetic"], [2, "Full grid or genetic, up to 100 million steps before genetic takes over"], [0, "None described"], [1, "None, by choice. Whole grids are screened and every setting counted"]],
   [4, "Computing power", [1, "One machine"], [2, "Every core, a network farm, or a paid cloud of thousands of agents"], [1, "Runs on their servers; limits by plan"], [1, "One PC plus rented cloud jobs; no agent network"]],
   [4, "Held-back data", [0, "By hand"], [2, "Built-in forward period: half, a third, a quarter or a custom date"], [0, "By hand; the manual suggests in-sample and out-of-sample splits"], [2, "Find half, locked check half, and sealed years read once and logged"]],
-  [5, "Counts every setting tried", [0, "No"], [0, "No"], [0, "No"], [2, "One ledger: 898,604 so far"]],
+  [5, "Marks the best down for settings tried", [0, "No. It lists the passes of one run"], [0, "No. It lists the passes of one run"], [0, "No"], [2, "The hunt's ledger counts every setting: 898,604 so far"]],
   [5, "Luck test over the whole search", [0, "No"], [0, "No"], [0, "No"], [2, "Yes, with an overfitting score beside it"]],
-  [5, "Compared with random entries", [0, "No"], [0, "No"], [0, "No"], [2, "Ten random twins per trade, plus the market's drift"]],
+  [5, "Compared with random entries", [0, "No"], [0, "No"], [1, "A buy-and-hold line; no random entries"], [2, "Ten random twins per trade, plus the market's drift"]],
   [5, "Rule written before the test", [0, "Not asked for"], [0, "Not asked for"], [0, "Not asked for"], [2, "Required, and checked by the judge"]],
   [5, "Tester checked on known answers", [0, "Not described"], [0, "Not described"], [0, "Not described"], [2, "Certificate from planted edges, redone after any change"]],
   [5, "Forward record on new months", [1, "A demo account, by your own discipline"], [1, "A demo account, by your own discipline"], [1, "Paper trading, by your own discipline"], [2, "Frozen rules scored as months arrive; a tamper-proof record is planned"]],
@@ -751,7 +754,7 @@ export function CompareTable() {
             <div className="col-span-2 bg-q-card px-3 py-2.5 text-[14.5px] font-semibold md:col-span-1">{r[1]}</div>
             {([r[2], r[3], r[4], r[5]] as Cell[]).map((c, j) => (
               <div key={j} className={`px-3 py-2.5 text-[13.5px] leading-[1.45] text-q-muted ${j === 3 ? "bg-[#0f1524]" : "bg-q-card"}`}>
-                <span className="block font-mono text-[10.5px] uppercase tracking-[0.06em] text-q-faint md:hidden">{WHO[j]}</span>
+                <span className="block font-mono text-[10.5px] uppercase tracking-[0.06em] text-q-faint md:sr-only">{WHO[j]}</span>
                 <span className={`block font-mono text-[11.5px] font-medium ${LEVEL_TONE[c[0]]}`}>{LEVEL[c[0]]}</span>
                 {c[1]}
               </div>
