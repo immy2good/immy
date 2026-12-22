@@ -18,7 +18,7 @@ export const steps = [
       "The line has one job: to tell a real edge from luck before any money depends on it. A result is a past fact, labelled research, never a promise or advice.",
     ],
     fig: { kind: "funnel" },
-    note: "As of December 2026: hundreds of thousands of rule variants tried, a handful being watched forward, none yet proven for money.",
+    note: "As of December 2026: more than three million rule variants tried, a handful being watched forward, none yet proven for money.",
   },
   {
     id: "kit",
@@ -43,7 +43,7 @@ export const steps = [
     list: [
       { b: "Find half", t: "where rules are searched for." },
       { b: "Check half", t: "opened once per rule, and every opening is logged." },
-      { b: "Sealed months", t: "kept off the machines that search; any script that could reach them cuts by date and checks it. Read once per idea, for a frozen rule, and only with the owner's sign-off." },
+      { b: "Sealed months", t: "kept off the machines that search; any script that could reach them cuts by date and checks it. Read once per idea, for a frozen rule, and only when the lab's coordinator, an AI agent, approves it." },
       { b: "Forward", t: "days no rule has seen, scored as they arrive." },
     ],
   },
@@ -74,7 +74,7 @@ export const steps = [
     paras: [],
     list: [
       { b: "The registry", t: "gives each test an identity from everything that decides its result: system, settings, market, dates, costs, data and engine. Before a test it is checked; if the exact test exists, its result is reported instead of run again. After, the test is added." },
-      { b: "The tries ledger", t: "counts every rule variant tried since the first hunt round, hundreds of thousands of them. That honest count is printed beside every result: one hit in a thousand tries is not one hit in ten." },
+      { b: "The tries ledger", t: "counts every rule variant the edge hunt has tried since its first round, hundreds of thousands of them. That honest count is printed beside every result: one hit in a thousand tries is not one hit in ten." },
     ],
   },
   {
