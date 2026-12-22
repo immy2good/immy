@@ -24,12 +24,12 @@ function Figure({ fig }: { fig: Fig }) {
     return (
       <div className="my-5 grid gap-2.5 text-sm text-q-body2" aria-label="Funnel: tried, through the forward door, proven for money">
         {fig.rows!.map(([l, v, text]) => (
-          <div key={l} className="grid grid-cols-[minmax(0,9em)_minmax(0,1fr)_5.5em] items-center gap-3">
+          <div key={l} className="grid grid-cols-[minmax(0,9em)_minmax(0,1fr)_7em] items-center gap-3">
             <span>{l}</span>
             <span className="h-[14px] rounded-sm bg-q-chip">
               <span className="block h-full rounded-sm bg-q-blue" style={{ width: `${logWidth(v, fig.rows![0][1])}%` }} />
             </span>
-            <b className="text-right font-mono font-medium text-q-fg">{text}</b>
+            <b className="whitespace-nowrap text-right font-mono font-medium text-q-fg">{text}</b>
           </div>
         ))}
       </div>

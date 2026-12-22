@@ -223,6 +223,8 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
     return el;
   });
 
+  let labW = []; // label widths, read on resize only
+
   // Camera.
   const camPos = new T.Vector3(), camLook = new T.Vector3(), wantPos = new T.Vector3(), wantLook = new T.Vector3();
   let cur = 0;
@@ -242,6 +244,7 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
     R.setSize(w, h, false);
+    labW = labs.map((l) => l.offsetWidth);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
     target(cur);
@@ -276,16 +279,26 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
     }
     tok.forEach((o) => { if (!o.fall) o.m.position.set(o.x, 0.5, 0); });
     const w = stage.clientWidth, h = stage.clientHeight;
+    const placed = [];
     labs.forEach((l, j) => {
       const i = j + 1, [x, , z] = pos(i);
       v.set(x, i === 10 ? 6.2 : 5.2, z - 2.6).project(cam);
-      const near = cur === 0 ? w > 600 || j % 2 === 1 : Math.abs(i - cur) <= 1;
-      const vis = near && v.z < 1 && v.x > -1.05 && v.x < 1.05;
-      l.style.display = vis ? "block" : "none";
+      let vis = (cur === 0 || Math.abs(i - cur) <= 1) && v.z < 1 && v.x > -1.05 && v.x < 1.05;
+      const lw = labW[j] || 120;
+      let left = ((v.x + 1) / 2) * w, top = ((1 - v.y) / 2) * h;
+      if (vis && cur === 0) {
+        // Overview: keep labels inside the stage and lift each clear of the ones before it.
+        left = Math.min(w - lw / 2 - 6, Math.max(lw / 2 + 6, left));
+        const hit = () => placed.find((p) => Math.abs(p.left - left) < (p.lw + lw) / 2 + 4 && Math.abs(p.top - top) < 26);
+        for (let p = hit(), n = 0; p && n < 12; p = hit(), n++) top = p.top - 26;
+        // A label lifted too far no longer points at its station; narrow screens leave it out.
+        vis = !hit() && top > 28 && ((1 - v.y) / 2) * h - top < (w > 600 ? 90 : 30);
+        if (vis) placed.push({ left, top, lw });
+      }
+      l.style.visibility = vis ? "visible" : "hidden";
       l.className = i === cur ? "on" : "";
-      // Stagger alternate labels in the overview so neighbours do not overlap.
-      l.style.left = `${((v.x + 1) / 2) * w}px`;
-      l.style.top = `${((1 - v.y) / 2) * h - (cur === 0 ? (j % 3) * 22 : 0)}px`;
+      l.style.left = `${left}px`;
+      l.style.top = `${top}px`;
     });
     R.render(sc, cam);
   }
