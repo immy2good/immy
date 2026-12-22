@@ -7,6 +7,7 @@ const homeLinks = [
   { href: "#stack", label: "Stack" },
   { href: "#writing", label: "Writing" },
   { href: "/research", label: "Research" },
+  { href: "/lab", label: "Lab" },
   { href: "#contact", label: "Contact" },
 ];
 
