@@ -39,14 +39,14 @@ export function Body() {
         <div className="mx-auto flex max-w-[880px] flex-col gap-5 px-[clamp(20px,4vw,48px)] py-[clamp(40px,5vw,64px)]">
           <Verdict
             items={[
-              { k: "Score, before and after", v: "5.21 → 0.14", n: "t-score of the best version, same rule and same years" },
+              { k: "Score, before and after", v: "5.21 → 0.14", n: "t-score of the first run's best version, same rule and same years" },
               { k: "Impossible trades", v: "174", n: "of 2,525, and every one made money before costs" },
               { k: "Their share of the profit", v: "89%", n: "from 7% of the trades" },
             ]}
           />
           <Figure
             title="The same gold rule, before and after the faults were fixed"
-            sub="Running total after costs, 2016 to mid-2023, in normal days: 1 is one normal day's move in gold."
+            sub="Running total after costs, 2016 to mid-2023, in normal days: 1 is one normal day's move in gold. The first run was charged a wider spread than the corrected one, so the gap is not down to costs."
             legend={[{ label: "First run", kind: "s2line" }, { label: "Faults fixed", kind: "s1line" }]}
           >
             <BeforeAfter dt={d.dt} a={d.a} b={d.b} />
@@ -54,7 +54,7 @@ export function Body() {
           <p className="rounded-xl border border-q-edge bg-q-band p-4 text-[14px] leading-[1.6] text-q-muted">
             <strong className="text-q-fg">Software, not advice.</strong> This is a record of past research on historical data, run in my own
             lab. It is not a recommendation to trade, not an offer, and not a forecast. The t-score is the average result divided by its
-            uncertainty: around 2 is common by luck when many ideas are tried, so I ask for more than 3.
+            uncertainty: around 2 is common by luck when many ideas are tried, so I ask for more than 3 before calling anything proven. The lab&apos;s first door, which this rule got through, is a looser luck test and puts no money at risk.
           </p>
         </div>
       </section>
@@ -84,8 +84,10 @@ export function Body() {
 
       <Section id="fills" title="Fault 1: orders filled at prices nobody could get">
         <P>
-          The rule holds one trade at a time. While my code was busy with one gap, it stopped watching the others. When that trade closed, it
-          turned to the next gap without asking whether price had already crashed through it, and through the stop behind it.
+          The rule holds one trade at a time. My code took the gaps one by one, oldest first, and followed each to the end of its trade before
+          looking at the next. By then the clock had often moved on: price had already crashed through the next gap, and through the stop behind
+          it, and the code never asked. In about three in four of these cases no trade was even open when that happened. The code had simply run
+          ahead in time, which is also the root of fault 2.
         </P>
         <P>
           The order then &quot;filled&quot; on the wrong side of its own stop. The code saw price beyond the stop and closed the trade at the stop
@@ -109,7 +111,7 @@ export function Body() {
           ]}
         />
         <P>
-          In 118 of the 174, an order placed properly would have filled earlier, as in the example. Those honest versions averaged −0.36R before
+          In 118 of the 174, an order placed properly would have filled in or before that same bar, as in the example. Those honest versions averaged −0.36R before
           costs, where R is the risk taken on the trade. The fault had turned a group of losers into the best trades in the test.
         </P>
         <P>
@@ -134,8 +136,8 @@ export function Body() {
         </Figure>
         <P>
           This is not random noise. For price to reach the older gap after filling the newer one, it usually has to keep moving against the newer
-          trade. So the trades being skipped were mostly losers. Dealing with the gaps in the right order added 220 trades, and before costs they averaged{" "}
-          <strong>−0.32R</strong>, against +0.08R for the ones already there.
+          trade. So the trades being skipped were mostly losers. Dealing with the gaps in the right order added 220 trades and removed 21. Before costs the added ones averaged{" "}
+          <strong>−0.32R</strong>, against +0.08R for the rest.
         </P>
       </Section>
 
@@ -188,7 +190,7 @@ export function Body() {
             },
             {
               title: "A fresh pair of eyes finds the look-ahead",
-              text: "Every change to the lab's code is reviewed by an AI agent that did not write it. It rebuilt the rule its own way, got different trades, and traced the difference to the order the gaps were handled in. That second run was thrown out as well.",
+              text: "The fix was reviewed by an AI agent that had not written it. It found that my code handled the gaps in the order they formed, not the order price reached them, and its own version of the rule failed. That second run was thrown out as well.",
             },
             {
               title: "The final run fails",
@@ -212,7 +214,7 @@ export function Body() {
             },
             {
               title: "Did the market trade at your exit price?",
-              text: "Compare each exit with the high and low of the bar it happened in. If the price is outside the bar, nobody could have got it.",
+              text: "Compare each exit with the high and low of the bar it happened in, allowing for the spread. If the price is outside the bar, nobody could have got it.",
             },
             {
               title: "Do any stopped trades show a profit?",
@@ -220,7 +222,11 @@ export function Body() {
             },
             {
               title: "Is a handful of trades carrying it?",
-              text: "Sort by profit and look at the best 5% on a chart. Mine would have shown five-minute trades making a full day's move.",
+              text: "Sort by profit and look at the best 20 on a chart. Of my best 20, 19 were impossible trades that lasted five minutes and made at least two thirds of a normal day's move.",
+            },
+            {
+              title: "How many trades filled and hit the stop in the same bar?",
+              text: "Count them, and find out how your tester settled them. For a limit order, a stop touched in the fill bar should be a loss, unless finer data shows otherwise.",
             },
             {
               title: "Why was each signal skipped?",
@@ -228,7 +234,7 @@ export function Body() {
             },
             {
               title: "Would it give the same trades if the data stopped there?",
-              text: "Cut the data off at a random day and run it again. Every trade closed before the cut should be the same. If any changes, the test is looking ahead.",
+              text: "Cut the data off in the middle of a busy session, not at the end of a day, and run it again. Every trade entered before the cut should still be there at the same price, and no new one should appear. Repeat at several points, because a cut only catches a look-ahead that crosses it. Mine looked ahead by a few hours inside one day, so a cut at midnight would have shown nothing.",
             },
           ]}
         />
@@ -240,11 +246,11 @@ export function Body() {
             <><strong>Not that fair value gaps never work.</strong> One set of rules failed on three markets over these years. Other rules, markets or timeframes were not tested here.</>,
             <><strong>Not a clean second chance.</strong> The corrected rule was run on the same years as the first one. That is good enough to drop a rule, and would have been weak evidence for keeping it.</>,
             <><strong>Not tick by tick.</strong> Five-minute bars hide the order of events inside each bar, and the costs are one broker&apos;s spread without slippage.</>,
-            <><strong>An older figure of mine is affected.</strong> My <A href="/research/ict-smart-money-concepts-tested">ICT and Smart Money report</A> has an earlier test of this gold idea, with separate code, at t 2.47. It had already failed my bar. That code handles waiting gaps in the same order, so the figure may be too kind.</>,
+            <><strong>An older figure of mine is affected.</strong> My <A href="/research/ict-smart-money-concepts-tested">ICT and Smart Money report</A> has an earlier test of this gold idea, with separate code, at t 2.47. It had already failed my bar. That code handles waiting gaps in the same faulty order, so the figure may be too kind.</>,
           ]}
         />
         <P>
-          I have been caught by a fill fault before, in <A href="/research/hougaard-school-run-tested">Tom Hougaard&apos;s School Run</A>. Saving
+          I have been caught by a fill fault before, in my own test of <A href="/research/hougaard-school-run-tested">Tom Hougaard&apos;s School Run</A>. Saving
           every trade with its stop is now a standard part of a test in my lab. How the rest of the lab works is on <A href="/lab">the lab page</A>.
         </P>
         <P>

@@ -69,7 +69,7 @@ function candles(svg: SVGSVGElement, bars: number[][], k: number, keep: number[]
     el("line", { x1: x, x2: x, y1: Y(h), y2: Y(l), stroke: col }, svg);
     el("rect", { x: x - cw * 0.33, y: Y(Math.max(o, c)), width: Math.max(1, cw * 0.66), height: Math.max(1, Math.abs(Y(o) - Y(c))), fill: up ? col : C.card, stroke: col }, svg);
   }
-  tx(svg, L + 4, 12, title, { fill: C.fg });
+  tx(svg, L + 4, 12, W < 330 ? title.replace("5-minute gold, times ", "") : title, { fill: C.fg });
   const line = (a: number, b: number, v: number, stroke: string, dash = "") => {
     if (b > a) el("line", { x1: X(a), x2: X(b), y1: Y(v), y2: Y(v), stroke, "stroke-width": 2, ...(dash && { "stroke-dasharray": dash }) }, svg);
   };
@@ -97,7 +97,7 @@ function Caption({ play, text }: { play: () => void; text: string }) {
   return (
     <div className="flex flex-wrap items-start gap-3">
       <Replay onClick={play} />
-      <span className="min-h-[4.5em] min-w-[220px] flex-1 text-[14px] leading-[1.5] text-q-body2">{text}</span>
+      <span className="min-h-[10.5em] min-w-[220px] flex-1 text-[14px] leading-[1.5] text-q-body2 sm:min-h-[4.5em]">{text}</span>
     </div>
   );
 }
@@ -107,33 +107,29 @@ export function ImpossibleFill({ e }: { e: Impossible }) {
   const [cap, setCap] = useState("");
   const [ref, play] = useAnim((svg, k) => {
     const { X, Y, W, now, line, gap } = candles(svg, e.bars, k, [e.sl], "4 Aug 2021, 5-minute gold, times UTC");
-    const r = e.real, narrow = W < 480;
+    const r = e.real, narrow = W < 560;
     gap(e, mode ? r.te + 300 : e.tx, "77,141,255");
     let msg = "Gold jumps and leaves a gap. The plan: buy if price dips back to its middle.";
     if (now >= e.born) msg = `The gap runs from $${e.far.toFixed(2)} to $${e.near.toFixed(2)}. Buy at $${e.lvl.toFixed(2)}, stop at $${e.sl.toFixed(2)}.`;
     if (now > e.born) line(e.born, Math.min(now, mode ? r.tx : e.tx), e.sl, C.dn, "6 4");
     if (mode) {
-      if (now > r.te) {
-        line(r.te, Math.min(now, r.tx), r.entry, C.s1);
-        msg = `Price dips to the middle of the gap, and the order fills at $${r.entry.toFixed(2)}.`;
-      }
+      if (now > r.te) line(r.te, Math.min(now, r.tx), r.entry, C.s1);
       if (now >= r.tx) {
         el("circle", { cx: X(r.tx - 150), cy: Y(r.exit), r: 7, fill: "none", stroke: C.dn, "stroke-width": 2.5 }, svg);
         tx(svg, X(r.tx) + 8, Y(r.exit) + 4, narrow ? "−1R" : `stopped ${r.exit.toFixed(2)}, −1R`, { fill: C.dn, "font-size": 12, ...HALO });
-        msg = `Gold keeps falling and the stop is hit at $${r.exit.toFixed(2)}: a normal full loss of $${(r.entry - r.exit).toFixed(2)}, before costs and slippage.`;
+        msg = `Price falls into the gap and the order fills at $${r.entry.toFixed(2)}. Gold keeps falling and the stop is hit at $${r.exit.toFixed(2)}: a normal full loss of $${(r.entry - r.exit).toFixed(2)}, before costs and slippage.`;
       }
     } else {
-      if (now > r.te) msg = "Price dips to the middle of the gap, so the order should fill here. The code is still busy with an older gap and does not see it.";
-      if (now > e.dead) msg = "Gold falls straight through the gap and its stop. The code is still not watching this gap.";
+      if (now > e.dead) msg = "Gold falls straight through the gap and its stop. A real order would have filled and lost here. The code is still working through older gaps and does not see it.";
     }
     if (now > e.te && !mode) {
-      const xe = X(e.te + 150), W2 = W - 74;
+      const xe = X(e.te + 150), W2 = W - (narrow ? 74 : 132);
       el("circle", { cx: xe, cy: Y(e.entry), r: 6, fill: C.s1 }, svg);
       tx(svg, X(e.te - 1500), Y(e.entry) + 4, `bought ${e.entry.toFixed(2)}`, { fill: C.s1, "font-size": 12, "text-anchor": "end", ...HALO });
       el("line", { x1: xe, x2: xe, y1: Y(e.entry) - 8, y2: Y(e.exit) + 8, stroke: C.up, "stroke-width": 1.5, "stroke-dasharray": "3 4" }, svg);
       el("circle", { cx: xe, cy: Y(e.exit), r: 7, fill: "none", stroke: C.up, "stroke-width": 2.5 }, svg);
-      tx(svg, Math.min(xe + 12, W2), Y(e.exit) + (narrow ? 22 : 4), narrow ? "“stopped”" : `“stopped” ${e.exit.toFixed(2)}`, { fill: C.up, "font-size": 12, ...HALO });
-      msg = `The code finishes with the older gap and turns to this one. It “buys” at $${e.entry.toFixed(2)}, already below the stop. It then “stops out” at $${e.exit.toFixed(2)}: a $${(e.exit - e.entry).toFixed(2)} gain in five minutes. Gold never got above $${Math.max(...e.bars.filter((b) => b[0] === e.te).map((b) => b[2])).toFixed(2)} in that bar.`;
+      tx(svg, Math.min(xe + 12, W2), Y(e.exit) + (xe + 12 > W2 ? 24 : 4), narrow ? "“stopped”" : `“stopped” ${e.exit.toFixed(2)}`, { fill: C.up, "font-size": 12, ...HALO });
+      msg = `The code has followed three older gaps to trades that end at ${clock(e.te)}. Only now does it turn to this one. It “buys” at $${e.entry.toFixed(2)}, already below the stop. It then “stops out” at $${e.exit.toFixed(2)}: a $${(e.exit - e.entry).toFixed(2)} gain in five minutes. Gold never got above $${Math.max(...e.bars.filter((b) => b[0] === e.te).map((b) => b[2])).toFixed(2)} in that bar.`;
     }
     setCap(msg);
   }, 6000, [mode]);
@@ -151,7 +147,7 @@ export function SkippedTrade({ e }: { e: Skipped }) {
   const [cap, setCap] = useState("");
   const { newer: n, older: o } = e;
   const [ref, play] = useAnim((svg, k) => {
-    const { X, Y, now, line, gap } = candles(svg, e.bars, k, [n.sl, o.sl], "23 Jun 2016, 5-minute gold, times UTC");
+    const { X, Y, W, now, line, gap } = candles(svg, e.bars, k, [n.sl, o.sl], "23 Jun 2016, 5-minute gold, times UTC");
     gap(o, o.te + 300, "242,184,75");
     gap(n, n.te + 300, "77,141,255");
     const label = (g: GapTrade, s: string, fill: string) => now >= g.born && tx(svg, X(g.gap0) + 5, Y((g.far + g.near) / 2) + 4, s, { fill, "font-size": 12, ...HALO });
@@ -165,7 +161,8 @@ export function SkippedTrade({ e }: { e: Skipped }) {
       if (now >= g.tx) {
         const c = g.r > 0 ? C.up : C.dn;
         el("circle", { cx: X(g.tx), cy: Y(g.exit), r: 7, fill: "none", stroke: c, "stroke-width": 2.5 }, svg);
-        tx(svg, X(g.tx) + (g.r > 0 ? 10 : -12), Y(g.exit) + (g.r > 0 ? 16 : -10), sgn(g.r, g.r % 1 ? 1 : 0) + "R", { fill: c, "font-size": 14, "text-anchor": g.r > 0 ? "start" : "end", ...HALO });
+        const right = g.r > 0 && X(g.tx) + 58 < W;
+        tx(svg, X(g.tx) + (right ? 10 : g.r > 0 ? 14 : -12), Y(g.exit) + (right ? 16 : g.r > 0 ? 30 : -10), sgn(g.r, g.r % 1 ? 1 : 0) + "R", { fill: c, "font-size": 14, "text-anchor": right ? "start" : g.r > 0 ? "middle" : "end", ...HALO });
       }
     };
     let msg = "Gold falls fast and leaves two gaps, A above B. The plan: sell if price climbs back to the middle of either.";

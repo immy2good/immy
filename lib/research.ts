@@ -17,7 +17,7 @@ export const reports: Report[] = [
     short: "The gold backtest that fooled me",
     date: "2026-12-22",
     summary:
-      "A fair value gap rule on gold scored t 5.21 in my lab. Then I found 174 trades filled at prices no real order could get, and losing trades skipped because of what happened later. With both faults fixed it scores 0.14. Real examples of each fault, replayed bar by bar, and six checks to run on your own backtest.",
+      "A fair value gap rule on gold scored t 5.21 in my lab. Then I found 174 trades filled at prices no real order could get, and losing trades skipped because of what happened later. With both faults fixed it scores 0.14. Real examples of each fault, replayed bar by bar, and seven checks to run on your own backtest.",
     eyebrow: "Methods · a backtest gone wrong",
     metrics: [
       { value: "5.21 → 0.14", label: "t-score, before and after" },
