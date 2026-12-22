@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { steps } from "./steps";
+import { dwell, logWidth, steps } from "./steps";
 
-type Fig = { kind: string; rows?: [string, number][] };
+type Fig = { kind: string; rows?: [string, number, string?][] };
 type Step = {
   id: string;
   label: string;
@@ -14,26 +14,22 @@ type Step = {
   note?: string;
   after?: string;
 };
-type Scene = { setStep: (i: number) => void; destroy: () => void };
+type Scene = { setStep: (i: number) => void; setMotion: (on: boolean) => void; destroy: () => void };
 
-const S = steps as Step[];
+const S = steps as unknown as Step[];
 const N = S.length;
-const DWELL = 20000;
 
 function Figure({ fig }: { fig: Fig }) {
   if (fig.kind === "funnel")
     return (
       <div className="my-5 grid gap-2.5 text-sm text-q-body2" aria-label="Funnel: tried, through the forward door, proven for money">
-        {[
-          ["Tried", "100%"],
-          ["Through the forward door", "3%"],
-          ["Proven for money", "0%"],
-        ].map(([l, w]) => (
-          <div key={l} className="grid grid-cols-[minmax(0,11em)_minmax(0,1fr)] items-center gap-3">
+        {fig.rows!.map(([l, v, text]) => (
+          <div key={l} className="grid grid-cols-[minmax(0,9em)_minmax(0,1fr)_5.5em] items-center gap-3">
             <span>{l}</span>
             <span className="h-[14px] rounded-sm bg-q-chip">
-              <span className="block h-full rounded-sm bg-q-blue" style={{ width: w, minWidth: w === "0%" ? 0 : 3 }} />
+              <span className="block h-full rounded-sm bg-q-blue" style={{ width: `${logWidth(v, fig.rows![0][1])}%` }} />
             </span>
+            <b className="text-right font-mono font-medium text-q-fg">{text}</b>
           </div>
         ))}
       </div>
@@ -113,6 +109,8 @@ function Poster({ cur }: { cur: number }) {
 export function LabExplainer() {
   const [cur, setCur] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [moving, setMoving] = useState(true);
+  const [still, setStill] = useState(false);
   const [state, setState] = useState<"poster" | "loading" | "live" | "failed">("poster");
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -143,11 +141,14 @@ export function LabExplainer() {
   // Load three.js only when the stage comes near the screen, and autoplay once it is seen.
   useEffect(() => {
     reduce.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setStill(reduce.current);
+    // Side by side only: stacked, a step change would move the text under the reader.
+    const wide = matchMedia("(min-width: 1024px)").matches;
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         load();
-        if (!reduce.current) setPlaying(true);
+        if (!reduce.current && wide) setPlaying(true);
         io.disconnect();
       },
       { rootMargin: "200px" },
@@ -161,10 +162,11 @@ export function LabExplainer() {
   }, [load]);
 
   useEffect(() => scene.current?.setStep(cur), [cur, state]);
+  useEffect(() => scene.current?.setMotion(moving), [moving, state]);
 
   useEffect(() => {
     if (!playing) return;
-    const id = setTimeout(() => setCur((c) => (c + 1) % N), DWELL);
+    const id = setTimeout(() => setCur((c) => (c + 1) % N), dwell(S[cur]));
     return () => clearTimeout(id);
   }, [playing, cur]);
 
@@ -179,6 +181,7 @@ export function LabExplainer() {
       aria-label="How the lab works, step by step"
       className="grid overflow-hidden rounded-xl border border-q-line bg-q-card lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]"
       onKeyDown={(e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
         if (e.key === "ArrowRight") go(cur + 1);
         else if (e.key === "ArrowLeft") go(cur - 1);
       }}
@@ -186,13 +189,17 @@ export function LabExplainer() {
       <div className="flex min-w-0 flex-col">
         <div
           ref={stage}
-          role="img"
-          aria-label="A 3D production line of the lab's stations, with candidate rules dropping out along it"
           className="relative h-[clamp(240px,40vh,380px)] overflow-hidden bg-q-bg lg:h-full lg:min-h-[560px]"
           onClick={load}
         >
           {state !== "live" && <Poster cur={cur} />}
-          <canvas ref={canvas} className={`block h-full w-full ${state === "live" ? "" : "invisible"}`} />
+          {/* Out of flow: its height attribute must never hold the grid row open. */}
+          <canvas
+            ref={canvas}
+            role="img"
+            aria-label="A 3D production line of the lab's stations, with candidate rules dropping out along it"
+            className={`absolute inset-0 block h-full w-full ${state === "live" ? "" : "invisible"}`}
+          />
           <div
             ref={labels}
             aria-hidden
@@ -201,6 +208,15 @@ export function LabExplainer() {
           {state === "poster" && (
             <button type="button" onClick={load} className="absolute bottom-3 left-3 min-h-[44px] rounded-md border border-q-edge bg-q-chip px-4 text-sm text-q-body2">
               Load the 3D view
+            </button>
+          )}
+          {state === "live" && !still && (
+            <button
+              type="button"
+              onClick={() => setMoving(!moving)}
+              className="absolute bottom-3 right-3 min-h-[44px] rounded-md border border-q-edge bg-q-chip px-4 text-sm text-q-body2"
+            >
+              {moving ? "Stop motion" : "Start motion"}
             </button>
           )}
           {state === "failed" && (
@@ -246,9 +262,15 @@ export function LabExplainer() {
 }
 
 function Controls({ cur, playing, go, setPlaying }: { cur: number; playing: boolean; go: (i: number) => void; setPlaying: (p: boolean) => void }) {
+  // Keep the current marker in view by moving the strip alone, never the page.
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = strip.current, dot = el?.children[cur] as HTMLElement | undefined;
+    if (el && dot) el.scrollLeft = dot.offsetLeft - (el.clientWidth - dot.offsetWidth) / 2;
+  }, [cur]);
   return (
     <>
-      <div className="flex min-w-0 gap-1 overflow-x-auto">
+      <div ref={strip} className="relative flex min-w-0 gap-1 overflow-x-auto">
         {S.map((s, i) => (
           <button
             key={s.id}

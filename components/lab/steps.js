@@ -17,8 +17,8 @@ export const steps = [
       "Every idea the lab tests rides the same line, left to right. Each station can throw it off. The blue tokens are candidate rules: watch how few get far.",
       "The line has one job: to tell a real edge from luck before any money depends on it. A result is a past fact, labelled research, never a promise or advice.",
     ],
-    fig: { kind: "funnel" },
-    note: "As of December 2026: more than three million rule variants tried, a handful being watched forward, none yet proven for money.",
+    fig: { kind: "funnel", rows: [["Tried", 3.2e6, "3.2 million"], ["Through the forward door", 13, "13"], ["Proven for money", 0, "0"]] },
+    note: "Counts as of 21 December 2026, bars on a log scale. More than three million rule variants tried, a handful being watched forward, none yet proven for money.",
   },
   {
     id: "kit",
@@ -37,13 +37,13 @@ export const steps = [
     label: "Data and the seal",
     title: "Recent years are locked away so they can judge rules, not be searched",
     paras: [
-      "Market data, ticks and bars going back to 2016, lives in one store and is cut by date into parts with different jobs:",
+      "Market data, ticks and bars, lives in one store. The hunt's data starts in 2016 and is cut by date into parts with different jobs:",
     ],
     fig: { kind: "timeline" },
     list: [
       { b: "Find half", t: "where rules are searched for." },
       { b: "Check half", t: "opened once per rule, and every opening is logged." },
-      { b: "Sealed months", t: "kept off the machines that search; any script that could reach them cuts by date and checks it. Read once per idea, for a frozen rule, and only when the lab's coordinator, an AI agent, approves it." },
+      { b: "Sealed months", t: "left out of the data pack the search uses; on a machine that also holds them, scripts cut by date and check it. Read once per idea, for a frozen rule, and only when the lab's coordinator, an AI agent, approves it." },
       { b: "Forward", t: "days no rule has seen, scored as they arrive." },
     ],
   },
@@ -112,12 +112,12 @@ export const steps = [
     label: "Incubation door",
     title: "A rule may trade small real money while its proof builds",
     paras: [
-      "Waiting years for proof teaches nothing about real fills. So a rule may incubate on the owner's own account, at small size, if it:",
+      "Waiting years for proof teaches nothing about real fills. So a rule may incubate on the owner's own account, at small size, if, among other checks, it:",
     ],
     list: [
       { t: "passed the forward door on the certified kit;" },
       { t: "has at least 3 months of forward scoring, averaging above zero after costs;" },
-      { t: "stays above zero at 1.5 times its modelled costs;" },
+      { t: "stays above zero at 1.5 times its modelled costs, in each half of its history;" },
       { t: "does not belong to an idea a sealed read already killed;" },
       { t: "is named by the owner." },
     ],
@@ -129,7 +129,7 @@ export const steps = [
     label: "Money door",
     title: "Proven means beating chance by a wide margin on months no search ever touched",
     paras: [
-      "Full size, publication and any claim come only through the money door: t above 3 on data the rule was never chosen on.",
+      "Full size and any product claim come only through the money door: t above 3 on data the rule was never chosen on.",
       "The main route is a book: several rules that move independently, fixed together, then proven together on fresh months. The goal is a book with a live Sharpe of 1 or more after costs.",
       "The lab plans for half of a discovered edge to survive real trading, so about four near-unrelated rules, each at the lab's minimum strength, make a book. A book only just at the goal needs about nine years of fresh months to be proven; a stronger book needs far fewer.",
     ],
@@ -147,3 +147,12 @@ export const steps = [
     after: "Next, the lab runs through Cortex itself: a test is written as a card, Cortex runs the same test engine for every user, and the run can be replayed on the chart.",
   },
 ];
+
+/** Bar width in percent on a log scale from 0 to `max`; zero draws nothing. */
+export const logWidth = (v, max) => (100 * Math.log10(v + 1)) / Math.log10(max + 1);
+
+/** How long autoplay stays on a step: its words at an easy 180 a minute, 25 seconds at least. */
+export const dwell = (s) => {
+  const text = [s.title, ...s.paras, ...(s.list || []).map((l) => `${l.b || ""} ${l.t}`), s.after, s.note].join(" ");
+  return Math.max(25000, (text.split(/\s+/).length / 180) * 60000);
+};

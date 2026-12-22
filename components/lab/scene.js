@@ -1,7 +1,7 @@
 // The lab explainer's 3D production line. Framework-free so the site (three from npm, loaded on
 // demand) and the standalone artifact (three's UMD build) run the same code.
 //
-// mountScene(THREE, { stage, canvas, labels, steps, reduce }) -> { setStep(i), destroy() }
+// mountScene(THREE, { stage, canvas, labels, steps, reduce }) -> { setStep(i), setMotion(on), destroy() }
 // stage: the element the canvas fills; labels: an absolutely placed element for station labels.
 // The loop draws only while the stage is on screen and the tab is visible; with reduce it draws once
 // per change and nothing moves.
@@ -250,7 +250,7 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
   }
 
   const v = new T.Vector3();
-  let t = 0, last = 0, raf = 0, onScreen = true;
+  let t = 0, last = 0, raf = 0, onScreen = true, moving = true;
   function draw(dt) {
     const k = reduce ? 1 : 1 - Math.pow(0.02, dt);
     camPos.lerp(wantPos, k);
@@ -258,7 +258,7 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
     cam.position.copy(camPos);
     cam.lookAt(camLook);
     anim.forEach(([i, f]) => f(t, cur === 0 || cur === i));
-    if (!reduce) {
+    if (!reduce && moving) {
       tok.forEach((o) => {
         if (o.fall > 0) {
           o.fall += dt;
@@ -293,9 +293,11 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
     raf = 0;
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
-    t += dt;
+    if (moving) t += dt;
     draw(dt);
-    if (!reduce && onScreen && !document.hidden) raf = requestAnimationFrame(loop);
+    // With motion stopped, keep drawing only until the camera has reached its step.
+    const settled = !moving && camPos.distanceTo(wantPos) < 0.01 && camLook.distanceTo(wantLook) < 0.01;
+    if (!reduce && !settled && onScreen && !document.hidden) raf = requestAnimationFrame(loop);
   }
   function kick() {
     if (reduce) { draw(0); return; }
@@ -322,6 +324,10 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
 
   return {
     setStep,
+    setMotion(on) {
+      moving = on;
+      kick();
+    },
     destroy() {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -329,6 +335,7 @@ export function mountScene(T, { stage, canvas, labels, steps, reduce = false }) 
       document.removeEventListener("visibilitychange", onVis);
       disposables.forEach((g) => g.dispose());
       Object.values(mat).forEach((m) => m.dispose());
+      R.forceContextLoss(); // frees the browser's WebGL slot at once on repeat visits
       R.dispose();
       labels.textContent = "";
     },
