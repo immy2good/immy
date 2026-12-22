@@ -227,7 +227,7 @@ export function Body() {
           items={[
             <><strong>Liquidity sweeps:</strong> a swept prior-day high or low turns back no more often than a random minute of the same session with the same trade. It lost on every pair and in every year.</>,
             <><strong>LuxAlgo&apos;s Smart Money Concepts,</strong> TradingView&apos;s most popular free script, traded the way its users are taught: all nine combinations lost after costs. A 2R target needs a 33% win rate; its signals won 29% to 35%, and the spread took the rest. Order blocks were the worst: price comes back through a block about as often as it turns there.</>,
-            <><strong>Fair value gaps on gold</strong> came closest of any ICT idea. Entering at a gap&apos;s midpoint beat random entries on both sides, but it reached only t 2.47, its second half earned a third of its first, and at twice the spread it loses. A small effect that the costs mostly eat.</>,
+            <><strong>Fair value gaps on gold</strong> came closest of any ICT idea. Entering at a gap&apos;s midpoint beat random entries on both sides, but it reached only t 2.47, its second half earned a third of its first, and at twice the spread it loses. A small effect that the costs mostly eat. Added 22 December 2026: a later test of this idea <a className="text-q-blue" href="/research/gold-fair-value-gap-backtest">found faults in my code and, corrected, came to nothing</a>. This earlier figure may be too kind for one of the same reasons.</>,
           ]}
         />
       </Section>

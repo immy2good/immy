@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Animated charts for the Banana DAX report. Each draws straight into its SVG at the box's width,
+// Animated charts for the Banana DAX report, and the drawing helpers other reports share. Each draws straight into its SVG at the box's width,
 // shows the finished picture first, and replays when it scrolls into view or its button is pressed.
-const C = {
+export const C = {
   s1: "#4d8dff",
   s2: "#f2b84b",
   up: "#5fd38d",
@@ -20,22 +20,22 @@ const C = {
 const NS = "http://www.w3.org/2000/svg";
 type Attrs = Record<string, string | number>;
 
-function el(tag: string, a: Attrs, parent: SVGElement) {
+export function el(tag: string, a: Attrs, parent: SVGElement) {
   const e = document.createElementNS(NS, tag);
   for (const k in a) e.setAttribute(k, String(a[k]));
   parent.appendChild(e);
   return e;
 }
-function tx(parent: SVGElement, x: number, y: number, s: string, a: Attrs = {}) {
+export function tx(parent: SVGElement, x: number, y: number, s: string, a: Attrs = {}) {
   const e = el("text", { x, y, fill: C.muted, "font-size": 11, "font-family": "var(--font-mono), monospace", ...a }, parent);
   e.textContent = s;
   return e;
 }
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const sgn = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+export const sgn = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
 
 // Runs draw(k) for k from 0 to 1 over ms; draws the end state at once when motion is reduced.
-function useAnim(draw: (svg: SVGSVGElement, k: number) => void, ms: number, deps: unknown[] = [], autoplay = false) {
+export function useAnim(draw: (svg: SVGSVGElement, k: number) => void, ms: number, deps: unknown[] = [], autoplay = false) {
   const ref = useRef<SVGSVGElement>(null);
   const raf = useRef(0);
   const drawRef = useRef(draw);
@@ -81,7 +81,7 @@ function useAnim(draw: (svg: SVGSVGElement, k: number) => void, ms: number, deps
   return [ref, play] as const;
 }
 
-function Replay({ onClick }: { onClick: () => void }) {
+export function Replay({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="min-h-[40px] rounded-lg border border-q-edge2 bg-q-inset px-4 text-[14px] text-q-fg hover:border-q-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-q-blue">
       Replay
