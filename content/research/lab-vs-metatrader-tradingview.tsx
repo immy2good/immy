@@ -52,7 +52,7 @@ export function Body() {
           <Verdict
             items={[
               { k: "Settings in the hunt's ledger", v: "898,604", n: "plus 2.3 million in one DAX screen, judged by its own luck test" },
-              { k: "Through the first door", v: "13", n: "rules allowed into forward scoring" },
+              { k: "Through the first door", v: "12", n: "rules allowed into forward scoring" },
               { k: "Proven for money", v: "0", n: "so far; that door needs years of new months" },
             ]}
           />
@@ -223,14 +223,15 @@ export function Body() {
             { label: "Hypotheses", value: lg(155), text: "155", tone: "muted" },
             { label: "Rules catalogued", value: lg(80), text: "80", tone: "muted" },
             { label: "Killed", value: lg(66), text: "66", tone: "dn" },
-            { label: "Through first door", value: lg(13), text: "13" },
+            { label: "Through first door", value: lg(12), text: "12" },
             { label: "Proven for money", value: 0, text: "0", tone: "up" },
           ]}
         />
         <P>
           Bar lengths are on a log scale; counts are from the lab&apos;s ledger, registry and catalogue on 21 December 2026. The ledger
-          covers the edge hunt; the 2.3 million settings of the Banana DAX screen were judged by their own luck test and are not in it. Thirteen older
-          rules passed the first door when they were screened again on the certified kit. Nine of them are being scored forward so far, on
+          covers the edge hunt; the 2.3 million settings of the Banana DAX screen were judged by their own luck test and are not in it. Twelve older
+          rules passed the first door when they were screened again on the certified kit. One of the first thirteen was withdrawn on 22 December 2026 when our own checks found a fault in its test.
+          Eight of the twelve are being scored forward so far, on
           months that had not happened when they were frozen. None has passed the money door, which needs t above 3 on data no search chose
           the rule on. For a modest real edge that takes years of forward months.
         </P>

@@ -21,7 +21,7 @@ export const reports: Report[] = [
     eyebrow: "Methods · how the lab works",
     metrics: [
       { value: "898,604", label: "settings in the hunt's ledger" },
-      { value: "13", label: "rules through the first door" },
+      { value: "12", label: "rules through the first door" },
       { value: "0", label: "proven for money so far" },
     ],
   },

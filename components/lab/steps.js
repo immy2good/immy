@@ -17,8 +17,8 @@ export const steps = [
       "Every idea the lab tests rides the same line, left to right. Each station can throw it off. The blue tokens are candidate rules: watch how few get far.",
       "The line has one job: to tell a real edge from luck before any money depends on it. A result is a past fact, labelled research, never a promise or advice.",
     ],
-    fig: { kind: "funnel", rows: [["Tried", 3.2e6, "3.2 million"], ["Through the forward door", 13, "13"], ["Proven for money", 0, "0"]] },
-    note: "Counts as of 21 December 2026, bars on a log scale. More than three million rule variants tried, a handful being watched forward, none yet proven for money.",
+    fig: { kind: "funnel", rows: [["Tried", 3.2e6, "3.2 million"], ["Through the forward door", 12, "12"], ["Proven for money", 0, "0"]] },
+    note: "Counts as of 21 December 2026, bars on a log scale. More than three million rule variants tried, a handful being watched forward, none yet proven for money. One of the first thirteen was withdrawn on 22 December 2026 when our own checks found a fault in its test.",
   },
   {
     id: "kit",
