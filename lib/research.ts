@@ -12,6 +12,34 @@ export type Report = {
 
 export const reports: Report[] = [
   {
+    slug: "lab-vs-metatrader-tradingview",
+    title: "Beyond the backtest: MetaTrader and TradingView show the profit. My lab shows the proof.",
+    short: "The lab next to MetaTrader and TradingView",
+    date: "2026-12-21",
+    summary:
+      "How my research lab tests a trading rule, step by step, set beside the MetaTrader 4 and MetaTrader 5 strategy testers and TradingView's Strategy Tester. The testers replay a rule well, and in several ways better than I do. What they do not do is mark the best result down for how many settings were tried before it. With a live luck simulation, a fill replay inside one bar and a side-by-side table.",
+    eyebrow: "Methods · how the lab works",
+    metrics: [
+      { value: "898,604", label: "settings in the hunt's ledger" },
+      { value: "13", label: "rules through the first door" },
+      { value: "0", label: "proven for money so far" },
+    ],
+  },
+  {
+    slug: "banana-dax-trend-rule",
+    title: "A DAX trend rule held up on five unseen years, but it is a lead, not an edge",
+    short: "Banana DAX trend rule",
+    date: "2026-12-21",
+    summary:
+      "After about 188 tests of my Banana EA's ideas that did not hold up, a screen of 2.3 million settings on the 5-minute DAX failed its luck test too. Its best shape, frozen and run once on 2011 to 2015, made +0.141R a trade after costs, positive every year and ahead of random entries, at t 2.51: under the t 3 bar for a proven edge.",
+    eyebrow: "Strategy research · my own EA",
+    metrics: [
+      { value: "+0.141R", label: "a trade after costs, unseen years" },
+      { value: "t 2.51", label: "the bar for proven is 3" },
+      { value: "5 of 5", label: "unseen years positive" },
+    ],
+  },
+  {
     slug: "published-strategies-replicated",
     title: "Six published trading strategies, replicated: one held up",
     short: "Six published strategies, replicated",
