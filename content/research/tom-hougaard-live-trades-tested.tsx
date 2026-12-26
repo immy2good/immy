@@ -12,7 +12,7 @@ const slot = (i: number) => `${String(8 + Math.floor(i / 12)).padStart(2, "0")}:
 
 // Read from the broker page he shows on stream; "hidden" where his order window covered the row.
 const BROKER = [
-  ["21 Apr, Dow buy", "+£3,113", "£100", "+31.1"],
+  ["21 Apr, Dow buy", "+£3,112", "£100", "+31.1"],
   ["2 Jun, FTSE buy", "+£1,920", "£300", "+6.4"],
   ["23 Jun, Dow sell", "+£1,584", "£4", "+396.1"],
   ["19 May, FTSE", "+£1,011", "hidden", "hidden"],
@@ -278,7 +278,7 @@ export function Body() {
         <Bullets
           items={[
             <><strong>Knock him down and he turns round.</strong> When he traded the same market again within ten minutes of a loss, 69% of the time it was the other way.</>,
-            <><strong>He doesn&apos;t sulk.</strong> After two losing first entries he carried on 91% of the time. A typical losing day has 7 entries, a typical winning day 5.</>,
+            <><strong>He doesn&apos;t sulk.</strong> After two losing first entries he carried on 91% of the time. He posts more entries on losing days than on winning ones.</>,
             <><strong>He takes the loss.</strong> Of 110 losing live trades I matched to the broker page, 4 lost more than the posted stop. <em>Best Loser Wins</em> is not just a book title.</>,
             <><strong>He nibbles.</strong> 59% of posted trades won on the broker page. The average winner was 0.52R and the average loser 0.60R.</>,
           ]}
@@ -287,7 +287,7 @@ export function Body() {
 
       <Section id="rules" title="Does he follow his own rules?">
         <P>Tom&apos;s teaching has a few clear commandments. I held them up against what he did.</P>
-        <Figure title="His busiest minutes follow the bars he teaches" sub="His first entries of a morning trade in the FTSE and DAX, by five-minute slot, London time. In blue, just after one of his named bars closes: the first 5-minute bar (109), the fourth 5-minute bar (104) and the second 15-minute bar (119).">
+        <Figure title="His busiest minutes follow the bars he teaches" sub="His first entries in the FTSE and DAX from July 2023 on (1,056), by five-minute slot, London time. In blue, just after one of his named bars closes: the first 5-minute bar (109), the fourth 5-minute bar (104) and the second 15-minute bar (119).">
           <CategoryBars labels={morning.map((_, i) => slot(i))} values={morning} highlight={[1, 4, 6]} every={6} counts />
         </Figure>
         <Steps
