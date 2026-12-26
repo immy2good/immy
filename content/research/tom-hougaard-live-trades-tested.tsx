@@ -1,10 +1,15 @@
 import raw from "./tom-hougaard-live-trades-tested.json";
 import { GrowBars } from "@/components/research/banana-anim";
 import { AccountClimb, CopyTrade, RaceOf201, SpotTom, type Account, type Copied, type Race } from "@/components/research/hougaard-anim";
+import { CategoryBars } from "@/components/research/charts";
 import { Bullets, Chips, Figure, H3, P, Section, Spec, StatsTable, Steps, Verdict } from "@/components/research/parts";
 
 // Numbers from the edge lab's hypothesis 187 (docs/reports/h187.md) and the audit of his posts and 2025 streams. The words are mine.
 type Finish = { tom: number; median: number; ahead: number; best: number; worst: number; up: number };
+// First entries in FTSE and DAX, July 2023 on, by five-minute slot from 08:00 London (1,056 in all).
+const morning = [51, 109, 93, 61, 104, 80, 119, 79, 61, 42, 47, 28, 52, 23, 15, 12, 26, 8, 8, 5, 6, 11, 9, 7];
+const slot = (i: number) => `${String(8 + Math.floor(i / 12)).padStart(2, "0")}:${String((i % 12) * 5).padStart(2, "0")}`;
+
 const d = raw as unknown as { race: Race & { hour: Finish; close: Finish }; ex: Copied[]; acct: Account };
 
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -266,6 +271,9 @@ export function Body() {
 
       <Section id="rules" title="Does he follow his own rules?">
         <P>Tom&apos;s teaching has a few clear commandments. I held them up against what he did.</P>
+        <Figure title="His busiest minutes follow the bars he teaches" sub="His first entries of a morning trade in the FTSE and DAX, by five-minute slot, London time. In blue, just after one of his named bars closes: the first 5-minute bar (109), the fourth 5-minute bar (104) and the second 15-minute bar (119).">
+          <CategoryBars labels={morning.map((_, i) => slot(i))} values={morning} highlight={[1, 4, 6]} every={6} counts />
+        </Figure>
         <Steps
           items={[
             { title: "Trade the named opening bars: partly", text: "31% of his morning first entries come within five minutes after one of those bars closes. The rest is Tom being Tom." },
