@@ -74,8 +74,7 @@ export function Body() {
         <P>
           <strong>Later news, December 2026.</strong> I ran 20 of these variations again, on 2016 to mid-2023, through my lab&apos;s newer first check, which
           judges the whole group at once and asks for less proof than the bar on this page. The group passed, led by the DAX School Run with
-          the fixed 0.33% stop. That earns it a place on a watch list, scored daily on new prices with no money on it. It is not proof of an
-          edge, and the results below still stand.
+          the fixed 0.33% stop. The version that moves that stop to break-even earns a place on a watch list, scored daily on new prices with no money on it. It is not proof of an edge: the retest used prices these rules had already been scored on, which flatters them. The results below still stand.
         </P>
       </Section>
 
@@ -182,7 +181,7 @@ export function Body() {
         <P>
           <strong>Updated 26 December 2026.</strong> This page first said I had found no broker statement, so the claim was only his word. I have since
           gone through his streams, where he opens his broker page. It shows £10,005 on 6 January and £40,007 on 30 June 2025, with £6,685 of transfers
-          out on top. That is his own screen and not an audit, but it is evidence. The full story, and a test of 2,383 trades he posted live, is in part
+          out on top. That is his own screen and not an audit, but it is evidence. The second-hand figures above are higher than what I could read there, and I can&apos;t reconcile them. The full story, and a test of 2,383 trades he posted live, is in part
           two: <A href="/research/tom-hougaard-live-trades-tested">Tom Hougaard&apos;s live trades, tested</A>.
         </P>
       </Section>

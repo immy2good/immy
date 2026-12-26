@@ -27,9 +27,9 @@ export const toc = [
 export function Lede() {
   return (
     <>
-      Tom Hougaard posts his trades live, for free, with the stop on them, while the market is still moving. Almost nobody does that. So I
+      Tom Hougaard posts his trades live, for free, with the stop on them, while the market is still moving. Few people do that. So I
       did what any curious person with a lab would do: I copied 2,383 of them, built 200 imaginary traders who enter at random, and raced
-      them. Then I went through 19,667 of his posts and six months of his broker screen to see how he really trades.
+      them. Then I went through 19,667 posts on his channel and six months of his broker screen to see how he really trades.
     </>
   );
 }
@@ -56,7 +56,7 @@ export function Body() {
 
       <Section id="thanks" title="First, thank you Tom">
         <P>
-          Most trading teachers show you the winners afterwards. Tom trades a real account on camera, posts entries as they happen, and leaves
+          Plenty of trading teachers show you the winners afterwards. Tom trades on camera with his broker page open, posts entries as they happen, and leaves
           videos up with titles like &quot;BIGGEST LOSS OF YEAR&quot;. This page exists only because he shares so much. If every trader were
           this open, the whole subject would be in better shape.
         </P>
@@ -98,7 +98,7 @@ export function Body() {
         </Figure>
         <P>
           Now do that 2,383 times, and let 200 imaginary traders run alongside. Each one takes all of Tom&apos;s trades with his market,
-          direction and stop, at the same hour of the day. The only thing they lack is Tom&apos;s timing. If his timing is worth something,
+          direction and stop, at the same hour of the day. The only thing they lack is Tom&apos;s choice of day and moment. If his timing is worth something,
           he should pull away from the pack.
         </P>
         <Figure title="Tom and the 200" sub="Running total after costs in R, out after an hour. Each grey line is one random version of the same trades. The few trades from 2020 are bunched at the left edge.">
@@ -106,8 +106,7 @@ export function Body() {
         </Figure>
         <P>
           <strong>Tom finishes {hour.ahead + 1}rd out of 201.</strong> Better than most, and well inside what luck does. If I hold every trade to
-          the close instead of an hour, he finishes {close.ahead + 1}th. An edge worth 0.12 of his stop on each trade would, on average, have
-          put him ahead of all 200.
+          the close instead of an hour, he finishes {close.ahead + 1}th. With the one-hour exit, an edge worth 0.12 of his stop on each trade would have put him ahead of all 200.
         </P>
         <StatsTable
           table={{
@@ -206,8 +205,7 @@ export function Body() {
           ]}
         />
         <P>
-          And a hole I can&apos;t fill: about half of the account&apos;s gain, some £18,100, came from trades that never appeared on screen. I
-          don&apos;t know how it was made, so I won&apos;t guess.
+          And a hole I can&apos;t fill: about half of the account&apos;s gain, some £18,100, is not in the rows I could read. His history page shows ten trades at a time, so busy stretches leave gaps. I can&apos;t say what filled them, so I won&apos;t guess.
         </P>
       </Section>
 
@@ -224,15 +222,18 @@ export function Body() {
               ["First entries", "−0.08", "+0.04"],
               ["Adds to a trade", "−0.10", "+0.36"],
               ["Everything", "−0.09", "+0.10"],
-              ["278 posted trades matched to his broker page, average +0.07", "−0.02", "+0.16"],
             ],
           }}
         />
+        <P>
+          The best check is the 278 posted trades I could match to his broker page. They average +0.07R, with a likely range of −0.02 to +0.16.
+          Promising, and not proof.
+        </P>
         <Bullets
           items={[
             <><strong>First entries are flat.</strong> A different period and his exits instead of mine, and the same answer as the race.</>,
             <><strong>Adds are the interesting bit.</strong> They look better, but nearly half their results are unknown. If I were hunting for Tom&apos;s edge, I&apos;d start there.</>,
-            <><strong>No magic hour.</strong> No market, weekday or month is reliably good. 09:00 to 10:00 looks best until you take out one day, 2 January 2024.</>,
+            <><strong>No magic hour.</strong> No market, weekday or month is reliably good. 09:00 to 10:00 looks best, but more than half of that comes from one day, 2 January 2024.</>,
             <><strong>The gains come in lumps.</strong> The ten best days out of 228 made more than the whole period&apos;s known total. Skip a few and you have a different story.</>,
             <><strong>2025 and 2026 can&apos;t be judged from posts.</strong> More than half of the results are missing, and the missing ones lean towards winners.</>,
           ]}
@@ -256,7 +257,7 @@ export function Body() {
         <Bullets
           items={[
             <><strong>Knock him down and he turns round.</strong> When he traded the same market again within ten minutes of a loss, 69% of the time it was the other way.</>,
-            <><strong>He doesn&apos;t sulk.</strong> After two losing first entries he carried on 91% of the time. Losing days have 7.0 entries, winning days 5.9.</>,
+            <><strong>He doesn&apos;t sulk.</strong> After two losing first entries he carried on 91% of the time. A typical losing day has 7 entries, a typical winning day 5.</>,
             <><strong>He takes the loss.</strong> Of 110 losing live trades I matched to the broker page, 4 lost more than the posted stop. <em>Best Loser Wins</em> is not just a book title.</>,
             <><strong>He nibbles.</strong> 59% of posted trades won on the broker page. The average winner was 0.52R and the average loser 0.60R.</>,
           ]}
@@ -299,7 +300,7 @@ export function Body() {
         <Bullets
           items={[
             <><strong>This is not &quot;Tom can&apos;t trade&quot;.</strong> I tested his entries with my exits. His exits, his adds and the trades he never posted are where his skill could sit, and I can&apos;t replay those.</>,
-            <><strong>It is a warning about copying.</strong> Taking the entries from the channel and nothing else would not have paid in the years I tested. Tom says so himself, in post after post: his channels are &quot;not a signal service&quot;. The numbers agree with him.</>,
+            <><strong>It is a warning about copying.</strong> Taking the entries from the channel and nothing else did not reliably pay in the years I tested: a small loss out after an hour, a small gain held to the close, and neither one I can tell apart from luck. Tom says so himself, in post after post: his channels are &quot;not a signal service&quot;. The numbers agree with him.</>,
             <><strong>A small edge could hide.</strong> Anything up to about 0.09R a trade after an hour, or 0.17R at the close, still fits the results.</>,
             <><strong>Posts are not a full record.</strong> Between July 2022 and December 2026, 3,113 message numbers are missing, and I can&apos;t tell a deleted post from a photo album. Nearly every trade post was edited, mostly because he sends the alert first and fills in the price. Where I could match those prices in 2025, 98% were within a point of his real fill.</>,
             <><strong>Other traders post there too.</strong> I left their trades out.</>,
