@@ -5,6 +5,7 @@ import * as timing from "./market-timing-folklore";
 import * as chaos from "./bill-williams-trading-chaos-tested";
 import * as scalping from "./scalping-strategies-tested";
 import * as hougaard from "./hougaard-school-run-tested";
+import * as hougaardLive from "./tom-hougaard-live-trades-tested";
 import * as replicated from "./published-strategies-replicated";
 import * as banana from "./banana-dax-trend-rule";
 import * as goldGap from "./gold-fair-value-gap-backtest";
@@ -18,6 +19,7 @@ export const bodies: Record<string, { Lede: ComponentType; Body: ComponentType; 
   "bill-williams-trading-chaos-tested": chaos,
   "scalping-strategies-tested": scalping,
   "hougaard-school-run-tested": hougaard,
+  "tom-hougaard-live-trades-tested": hougaardLive,
   "published-strategies-replicated": replicated,
   "banana-dax-trend-rule": banana,
   "gold-fair-value-gap-backtest": goldGap,
