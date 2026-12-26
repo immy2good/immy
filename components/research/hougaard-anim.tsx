@@ -6,7 +6,7 @@ import { C, Replay, el, sgn, tx, useAnim } from "@/components/research/banana-an
 // Animated charts for the Tom Hougaard report: the account, the race against random entries, the guessing game and three copied trades.
 export type Race = { days: string[]; tom: number[]; sets: number[][] };
 export type Account = { d: string[]; v: number[]; out: [string, number][] };
-export type Copied = { day: string; side: string; posted: number; te: number; tx: number; entry: number; sl: number; exit: number; r: number; bars: number[][] };
+export type Copied = { day: string; market: string; side: string; posted: number; te: number; tx: number; entry: number; sl: number; exit: number; r: number; bars: number[][] };
 
 const HALO = { stroke: C.card, "stroke-width": 4, "paint-order": "stroke" };
 const ms = (s: string) => Date.parse(s + "T00:00:00Z");
@@ -133,7 +133,7 @@ export function SpotTom({ D }: { D: Race }) {
 
 const NAMES = ["Stopped in a hurry", "An hour of nothing", "The one you dream of"];
 
-export function CopyTrade({ trades }: { trades: Copied[] }) {
+export function CopyTrade({ trades, names = NAMES }: { trades: Copied[]; names?: string[] }) {
   const [cur, setCur] = useState(0);
   const [cap, setCap] = useState("");
   const [ref, play] = useAnim((svg, k) => {
@@ -154,8 +154,8 @@ export function CopyTrade({ trades }: { trades: Copied[] }) {
       el("line", { x1: x, x2: x, y1: Y(h), y2: Y(l), stroke: col }, svg);
       el("rect", { x: x - cw * 0.33, y: Y(Math.max(o, c)), width: Math.max(1, cw * 0.66), height: Math.max(1, Math.abs(Y(o) - Y(c))), fill: up ? col : C.card, stroke: col }, svg);
     }
-    tx(svg, L + 4, 13, `${day(e.day)}, 1-minute DAX, London time`, { fill: C.fg });
-    let msg = "The London morning. We are watching the channel.";
+    tx(svg, L + 4, 13, `${day(e.day)}, 1-min ${e.market}, London time`, { fill: C.fg });
+    let msg = "We are watching the channel.";
     if (now > e.te) {
       const end = Math.min(now, e.tx), risk = Math.abs(e.entry - e.sl);
       el("line", { x1: X(e.te), x2: X(end), y1: Y(e.entry), y2: Y(e.entry), stroke: C.s1, "stroke-width": 2 }, svg);
@@ -168,15 +168,15 @@ export function CopyTrade({ trades }: { trades: Copied[] }) {
         el("circle", { cx: X(e.tx), cy: Y(e.exit), r: 7, fill: "none", stroke: col, "stroke-width": 2.5 }, svg);
         const right = X(e.tx) + 66 < W;
         tx(svg, X(e.tx) + (right ? 12 : -12), Y(e.exit) - 14, (Math.abs(e.r) < 0.005 ? "0.00" : sgn(e.r, 2)) + "R", { fill: col, "font-size": 14, "text-anchor": right ? "start" : "end", ...HALO });
-        msg = e.r <= -1 ? `Stopped at ${london(e.tx)}. Down one R, plus a sliver of slippage and spread.` : e.r > 1 ? `An hour later we close at ${e.exit.toFixed(1)}: ${sgn(e.r, 2)}R. A few trades like this pay for a lot of stops.` : `An hour later the price is back where it started. All that watching for nothing.`;
+        msg = e.r < -1.2 ? `Stopped at ${london(e.tx)}. The price ran past the stop before we were out, so the loss is ${sgn(e.r, 2)}R and not one.` : e.r <= -1 ? `Stopped at ${london(e.tx)}. Down one R, plus a sliver of slippage and spread.` : e.r > 1 ? `An hour later we close at ${e.exit.toFixed(1)}: ${sgn(e.r, 2)}R. A few trades like this pay for a lot of stops.` : `An hour later the price is back where it started. All that watching for nothing.`;
       }
     }
     setCap(msg);
   }, 6500, [cur]);
   return (
     <div className="flex flex-col gap-3">
-      <Buttons label="Choose a trade" names={NAMES} on={cur} pick={setCur} />
-      <svg ref={ref} width="100%" role="img" aria-label="One-minute DAX candles with the copied entry, his stop and the exit" className="block" />
+      <Buttons label="Choose a trade" names={names} on={cur} pick={setCur} />
+      <svg ref={ref} width="100%" role="img" aria-label="One-minute candles with the copied entry, his stop and the exit" className="block" />
       <div className="flex flex-wrap items-start gap-3">
         <Replay onClick={play} />
         <span className="min-h-[4.5em] min-w-[220px] flex-1 text-[14px] leading-[1.5] text-q-body2 sm:min-h-[3em]">{cap}</span>
