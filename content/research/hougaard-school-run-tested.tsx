@@ -27,6 +27,10 @@ const hb = d.holdout_best;
 const hyears = Object.keys(hb.years).map(Number);
 const total = d.tries101 + d.tries102;
 
+const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a className="text-q-blue underline-offset-4 hover:underline" href={href}>{children}</a>
+);
+
 export const toc = [
   { id: "correction", label: "Correction" },
   { id: "who", label: "Who he is" },
@@ -66,6 +70,11 @@ export function Body() {
           trades began in a minute already past their level, and those trades carried the whole result: the first trades of the day made{" "}
           {R(d.first_trades.stage1)}, the second {R(d.second_trades.stage1)}. With the fill fixed, the pass is gone. A second, separate
           check of the code found the same bug.
+        </P>
+        <P>
+          <strong>Later news, December 2026.</strong> I ran 20 of these variations again, on 2016 to mid-2023, through my lab&apos;s newer first check, which
+          judges the whole group at once and asks for less proof than the bar on this page. The group passed, led by the DAX School Run with
+          the fixed 0.33% stop. The version that moves that stop to break-even earns a place on a watch list, scored daily on new prices with no money on it. It is not proof of an edge: the retest used prices these rules had already been scored on, which flatters them. The results below still stand.
         </P>
       </Section>
 
@@ -167,9 +176,13 @@ export function Body() {
         <P>
           The challenge was real: a £10,000 account from 6 January 2025, traded partly on stream. His own figures, as one forum poster
           transcribed them, were about £42,000 including withdrawals by April, about £72,000 of value by June, and &quot;up 800%&quot; by July.
-          I found no broker statement or audit, and the same poster counted most of the gains as made off stream. So the claim is his
-          word, not evidence. If his results are real, they come from judgement this test can&apos;t copy: which days to trade, when to
-          get out, when to flip.
+          The same poster counted most of the gains as made off stream.
+        </P>
+        <P>
+          <strong>Updated 26 December 2026.</strong> This page first said I had found no broker statement, so the claim was only his word. I have since
+          gone through his streams, where he opens his broker page. It shows £10,005 on 6 January and £40,007 on 30 June 2025, with £6,685 of transfers
+          out on top. That is his own screen and not an audit, but it is evidence. The second-hand figures above are higher than what I could read there, and I can&apos;t reconcile them. The full story, and a test of 2,383 trades he posted live, is in part
+          two: <A href="/research/tom-hougaard-live-trades-tested">Tom Hougaard&apos;s live trades, tested</A>.
         </P>
       </Section>
 
@@ -198,7 +211,7 @@ export function Body() {
         <p className="mt-2 border-t border-q-line pt-5 text-[13px] leading-[1.6] text-q-muted">
           Data: one-minute and ten-second bars built from HistData and Dukascopy ticks; costs from Pepperstone UK&apos;s recorded spreads.
           Hougaard&apos;s rules from his own published documents; the overnight filter from third parties. Every rule was written down before
-          it was tested. Corrected on 25 November 2026. Research, not financial advice: past results don&apos;t promise future ones.
+          it was tested. Corrected on 25 November 2026 and updated on 26 December 2026. Research, not financial advice: past results don&apos;t promise future ones.
         </p>
       </Section>
     </>

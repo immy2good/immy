@@ -12,6 +12,20 @@ export type Report = {
 
 export const reports: Report[] = [
   {
+    slug: "tom-hougaard-live-trades-tested",
+    title: "I raced Tom Hougaard's live trades against 200 coin tossers",
+    short: "Tom Hougaard's live trades, tested",
+    date: "2026-12-26",
+    summary:
+      "Tom Hougaard posts his trades live and for free, so I copied 2,383 of his entries with his own stops and raced them against 200 random versions of the same trades. He finished 63rd of 201. Then I went through 19,667 posts and six months of his broker screen: the account that went from £10,000 to £40,000, the trades off camera, his habits, and whether he follows his own rules.",
+    eyebrow: "Strategy research · a real trader, measured",
+    metrics: [
+      { value: "2,383", label: "live entries copied" },
+      { value: "63rd", label: "of 201, against random entries" },
+      { value: "×4", label: "his account on screen in six months" },
+    ],
+  },
+  {
     slug: "gold-fair-value-gap-backtest",
     title: "This gold backtest looked brilliant. Here is what was wrong with it, and how to check yours.",
     short: "The gold backtest that fooled me",
