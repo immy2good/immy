@@ -1,4 +1,4 @@
-import raw from "./banana-dax-trend-rule.json";
+import raw from "./banana-dax-156.json";
 import { EquityRace, GrowBars, LuckTest, type LuckHist } from "@/components/research/banana-anim";
 import { BarFill, CompareTable, LuckSim, Pipeline } from "@/components/research/lab-vs-anim";
 import { Bullets, Figure, P, Section, Verdict } from "@/components/research/parts";
@@ -127,13 +127,13 @@ export function Body() {
         </P>
         <Figure
           title="2.3 million settings, and where luck's best scores fall"
-          sub="Real data: the screen in my Banana DAX study, 5-minute DAX, 2016 to mid-2023. Counts on a log scale. The red band runs from the median to the 95th percentile of the best score found by luck."
+          sub="Real data: an earlier screen of my Banana setup, 5-minute DAX, 2016 to mid-2023. Counts on a log scale. The red band runs from the median to the 95th percentile of the best score found by luck."
         >
           <LuckTest H={d.hist} best={4.37} p50={3.59} p95={4.91} />
         </Figure>
         <P>
           In a tester, that same setting would have been the first line of the optimisation report, with a rising equity curve and a profit
-          factor to match. The full study is in <A href="/research/banana-dax-trend-rule">the Banana DAX report</A>. t is the average result
+          factor to match. The search that followed it is in <A href="/research/banana-dax-trend-rule">the Banana DAX report</A>. t is the average result
           divided by its uncertainty; about 2 is the usual bar for one test, and I use 3 because so many ideas are tried.
         </P>
       </Section>
@@ -146,14 +146,15 @@ export function Body() {
         </P>
         <Figure
           title="One frozen DAX rule against its random twins"
-          sub="Real data: 1,029 trades on DAX 2011 to 2015, years the rule had never seen. R is the risk taken on a trade: a loss at the first stop is about −1R."
+          sub="Real data: 1,013 trades on DAX 2011 to 2015, years the rule had never seen. R is the risk taken on a trade: a loss at the first stop is about −1R."
           legend={[{ label: "The rule, after costs", kind: "s1line" }, { label: "Its random twins", kind: "s2line" }]}
         >
           <EquityRace D={d} />
         </Figure>
         <P>
-          It made +0.141R a trade after costs; its twins made +0.015R. That still scored t 2.51, under my bar of 3, so I call it a lead and
-          not an edge.
+          It made +0.131R a trade after costs; its twins made +0.020R. That gap scores t 1.97, and I had asked for 2, so the rule missed.
+          <strong> Corrected on 27 December 2026:</strong> this page first said +0.141R and called the rule a lead. Some of the prices stood an hour late, and
+          with the hours put right it no longer clears its mark.
         </P>
       </Section>
 

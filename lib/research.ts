@@ -55,16 +55,16 @@ export const reports: Report[] = [
   },
   {
     slug: "banana-dax-trend-rule",
-    title: "A DAX trend rule held up on five unseen years, but it is a lead, not an edge",
-    short: "Banana DAX trend rule",
-    date: "2026-12-21",
+    title: "58,914 ways to trade the DAX: giving trades room did better",
+    short: "Banana on the DAX",
+    date: "2026-12-27",
     summary:
-      "After about 188 tests of my Banana EA's ideas that did not hold up, a screen of 2.3 million settings on the 5-minute DAX failed its luck test too. Its best shape, frozen and run once on 2011 to 2015, made +0.141R a trade after costs, positive every year and ahead of random entries, at t 2.51: under the t 3 bar for a proven edge.",
+      "I tried 58,914 settings of my Banana setup on the 5-minute DAX. A wider first stop, a trail 4 ATR behind, no early profit-taking and mornings only did better in both halves of the years. The best single setting made +159R, but a search this size finds one as good by luck 55 times in 100, so it isn't proven. Replaces an older report whose result did not survive a correction.",
     eyebrow: "Strategy research · my own EA",
     metrics: [
-      { value: "+0.141R", label: "a trade after costs, unseen years" },
-      { value: "t 2.51", label: "the bar for proven is 3" },
-      { value: "5 of 5", label: "unseen years positive" },
+      { value: "58,914", label: "settings tried" },
+      { value: "+159R", label: "the best one, over 970 trades: not proven" },
+      { value: "55 in 100", label: "how often luck does as well" },
     ],
   },
   {
