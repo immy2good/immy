@@ -69,15 +69,15 @@ export const reports: Report[] = [
   },
   {
     slug: "published-strategies-replicated",
-    title: "Six published trading strategies, replicated: one held up",
+    title: "Six published trading strategies, replicated: the figures were real, the edge wasn't",
     short: "Six published strategies, replicated",
     date: "2026-12-13",
     summary:
-      "A VWAP paper, three daily index classics, a Bitcoin overnight rule and an AI contest winner, each rebuilt from its own rules and tested at real broker costs against random trades. All six made money. Only VWAP trend on the Nasdaq-100 beat luck: +278% from 2018 to mid-2023 after the spread. The contest's best leg, read once on sealed months, made almost nothing.",
+      "A VWAP paper, three daily index classics, a Bitcoin overnight rule and an AI contest winner, each rebuilt from its own rules and tested at real broker costs against random trades. Most of the published figures came out right, but none of the six is clear of luck after costs. Corrected on 27 December 2026: the VWAP rule, first reported at +278%, loses about 21% once the spread is charged in points. The contest's best leg, read once on sealed months, made almost nothing.",
     eyebrow: "Strategy research · published claims replicated",
     metrics: [
-      { value: "1 of 6", label: "replicated" },
-      { value: "+278%", label: "VWAP trend after Pepperstone's spread" },
+      { value: "0 of 6", label: "replicated" },
+      { value: "−21%", label: "VWAP trend after the spread, corrected" },
       { value: "t 0.43", label: "EURUSD mornings on sealed months" },
     ],
   },
@@ -157,7 +157,7 @@ export const reports: Report[] = [
     short: "Three strategies that held up",
     date: "2026-11-06",
     summary:
-      "Over sixty trading ideas through one strict test: written down first, real broker costs, 10,000 random-entry Monte Carlo runs and t above 3. Gotobi on the yen, the NAS100 noise band and the commodity-cross reversion are what held up.",
+      "Over sixty trading ideas through one strict test: written down first, real broker costs, 10,000 random-entry Monte Carlo runs and t above 3. Gotobi on the yen, the NAS100 noise band and the commodity-cross reversion are what held up. Corrected on 27 December 2026: the noise band's t is 3.15, not 3.72, once the spread is charged in points.",
     eyebrow: "Strategy research · data to September 2026",
     metrics: [
       { value: "60+", label: "ideas tested" },

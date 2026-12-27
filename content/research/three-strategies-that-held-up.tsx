@@ -47,6 +47,17 @@ export function Lede() {
 export function Body() {
   return (
     <>
+      <div role="note" className="flex flex-col gap-2 rounded-xl border border-q-amber bg-q-card p-[clamp(18px,3vw,28px)]">
+        <strong className="text-[16px] text-q-amber">Corrected on 27 December 2026</strong>
+        <p className="text-[16px] leading-[1.65] text-q-body2">
+          I charged the noise band too little for its older years. Its t was first given as {f.N_T_OLD}; with the spread counted in points it is {f.N_T}, and its worst fall is {f.N_MAXDD}, not −8.3%.
+          It&apos;s a weaker candidate than I said. The noise band&apos;s figures, charts and text are redone below. Gotobi and the cross reversion were always charged in pips, so they stand.
+        </p>
+        <p className="text-[16px] leading-[1.65] text-q-body2">
+          A few cross-checks may still move a little. I&apos;ve also found that some of my HistData prices before 2019 are an hour late in the few weeks a year when US and UK clocks are out of step. That could touch gotobi&apos;s
+          4.63 and the 2.93 of its first version, and the noise band&apos;s 2.99 and 2.38. The main results use OANDA&apos;s quotes, which are right.
+        </p>
+      </div>
       <Section id="why" title="Why I did this">
         <P>
           I&apos;ve been building trading software and teaching traders since 2011. In that time I&apos;ve seen the same pattern again
@@ -75,7 +86,7 @@ export function Body() {
         <Verdict
           items={[
             { k: "1. Gotobi round trip", v: `t ${f.G_U_T}`, n: "USDJPY, 2016 to 2026, after Pepperstone's costs. Beat all 10,000 random runs, then passed again on four yen crosses I'd kept back." },
-            { k: "2. Noise band, NAS100", v: `t ${f.N_T}`, n: "2016 to 2026 on OANDA's quotes; 2.99 and 2.53 on two other data feeds. Beat all 10,000 random runs." },
+            { k: "2. Noise band, NAS100", v: `t ${f.N_T}`, n: `2016 to 2026 on OANDA's quotes, corrected from ${f.N_T_OLD}. Beat all 10,000 random runs, but falls below the bar if the spread was a little wider in the early years.` },
             { k: "3. Cross reversion", v: `t ${f.X_T}`, n: "AUDCAD, AUDNZD and NZDCAD since 2004. The edge is real, but since 2012 it barely covers the costs." },
           ]}
         />
@@ -122,7 +133,7 @@ export function Body() {
             ["Days", "The 5th, 10th, 15th, 20th and 25th and the last day of each month, Tokyo dates. When Tokyo is shut that day, the business day before. Tuesday to Friday only."],
             ["Trade", "Buy at 03:00 Tokyo (18:00 UTC the evening before). At 09:55 Tokyo (00:55 UTC), close the long and sell. Close the short at 12:00 Tokyo (03:00 UTC). No stop and no target."],
             ["Server time", "On a broker server at New York + 7 hours: 21:00, 03:55 and 06:00 in the US summer; 20:00, 02:55 and 05:00 in the US winter."],
-            ["Costs", "Pepperstone's spread at those minutes, 0.007% commission per side, and one night's financing."],
+            ["Costs", "Pepperstone's spread at those minutes, 0.007% commission on each round trip, and one night's financing."],
           ]}
         />
         <H3>Monte Carlo test 1: is it the timing or the market?</H3>
@@ -202,16 +213,16 @@ export function Body() {
             ["Band", "For each minute of the session, sigma is the average absolute move from the open to that minute over the 14 sessions before. Upper band: the higher of today's open and yesterday's close, times (1 + sigma). Lower band: the lower of the two, times (1 − sigma)."],
             ["Entry", "At 10:00, 10:30 and every half hour to 15:30, when flat: above the upper band, buy; below the lower band, sell."],
             ["Exit", "At the same checks, close a long below the higher of the upper band and the session's VWAP, and a short above the lower of the lower band and the VWAP. It can re-enter at a later check. Flat at the close."],
-            ["Costs", "1.8 points a round trip at today's prices, more than Pepperstone charges in US hours."],
+            ["Costs", "From July 2023, 0.0075% of price a round trip, about 1.8 points today. Before that, the same or Pepperstone's own spread in points, about 1, whichever costs more. A lower price makes the same points bite harder."],
           ]}
         />
         <H3>Monte Carlo test 1</H3>
         <P>
           From 2016 to September 2026 it made <strong>{f.N_MEAN}</strong> of a normal day per session it traded, t {f.N_T}. In the 10,000
           random histories each trade was replaced by one on the same side, entered at a random half-hour check of a random session in the
-          same month and managed the same way. They averaged {f.N_RAND}, and the rule beat all of them.
+          same month and managed the same way. They averaged {f.N_RAND} on the cheaper charge I first used, and the rule on the corrected one still beat all of them.
         </P>
-        <Figure title="The rule against 10,000 random histories" sub="Average per session after costs, in normal days." legend={randLegend}>
+        <Figure title="The rule against 10,000 random histories" sub="Average per session after costs, in normal days. The random runs keep the first, cheaper charge, which flatters them." legend={randLegend}>
           <Histogram R={N.random} label="The noise band" />
         </Figure>
         <H3>What it earned</H3>
@@ -230,7 +241,7 @@ export function Body() {
         <Figure title="NAS100 noise band by calendar year" sub="% of the account; 2026 runs to September.">
           <YearBars Y={N.by_year} />
         </Figure>
-        <P>2018 alone made {f.N_2018}, about a third of the total. Every year since 2020 made money; 2016, 2017 and 2019 were flat.</P>
+        <P>2018 alone made {f.N_2018}, over a third of the total. Every year since 2020 made money; 2016, 2017 and 2019 lost a little.</P>
         <H3>Monte Carlo test 2</H3>
         <P>
           Drawing 10,000 years of {f.N_MC_N} sessions from its sessions since 2016, the median year made <strong>{f.N_MC_MED}</strong>,
@@ -243,19 +254,33 @@ export function Body() {
             right={{ title: "Deepest drawdown in the year", node: <Dist H={N.mc.dd_hist} xlab="% of the account" /> }}
           />
         </Figure>
-        <H3>How much cost it can carry</H3>
+        <H3>What the spread does to it</H3>
         <P>
-          It keeps t above 3 up to about <strong>{f.N_T3} points</strong> a round trip and stays profitable up to about {f.N_ZERO}, at
-          today&apos;s prices around {f.N_PRICE}. Pepperstone charges about 1 point in US hours, so cost is not its problem.
+          I first charged every year the same share of price. That made the old years too cheap: NAS100 was near 4,650 in 2016, so the rule paid about a third of a point where today
+          it pays more than one. When I later checked how index spreads move, they mostly stayed the same number of points while the price rose.
         </P>
-        <Figure title="NAS100: t as the round-trip cost rises" sub="Cost as the same share of price in every year, shown in points at today's prices, 2016 to 2026.">
-          <CostChart C={N.cost_curve} unit="points" marks={[{ x: 1.1, label: "Pepperstone about 1.1" }, { x: N.cost_points, label: `Charged here ${N.cost_points.toFixed(1)}`, row: 1 }]} />
-        </Figure>
+        <StatsTable
+          table={{
+            head: ["Charge before July 2023", "t", "A year"],
+            rows: [
+              ["Same share of price (first published)", f.N_T_OLD, f.N_YEAR_OLD],
+              ["Pepperstone's points today, about 1", f.N_T, f.N_YEAR],
+              ["1.5 points", f.N_T_WIDE, f.N_YEAR_WIDE],
+            ],
+          }}
+        />
+        <P>
+          I have no record of what Pepperstone charged before July 2023. The figures on this page use the middle row. If the spread was half a point wider in those years, the rule drops below my bar of 3.
+        </P>
+        <P>
+          One shortcut: I didn&apos;t have OANDA&apos;s older minutes to hand, so each day&apos;s extra cost comes from running the same rule on Nasdaq futures. The two match closely, with a correlation of 0.99 between their daily results.
+          On 14 of the 999 days the futures version didn&apos;t trade, so I used a typical day from the same quarter.
+        </P>
         <H3>What I found</H3>
         <Bullets
           items={[
-            <><strong>Three data feeds agree it&apos;s there, all near the bar:</strong> t 2.99 on HistData (2016 to March 2025), 2.53 on Dukascopy (2021 to May 2026) and {f.N_T_BEFORE} on OANDA (2016 to September 2024).</>,
-            <><strong>The test I wrote down first pooled NAS100 with US500, and it missed the bar</strong> (t 2.38). US500 on its own has lost money in the last two years. Picking NAS100 alone after seeing that is hindsight, so I count it as a strong candidate, not a pass.</>,
+            <><strong>Three data feeds agree it&apos;s there, near the bar and not clear of it:</strong> {f.N_T_BEFORE} on OANDA (2016 to September 2024), and on the first, cheaper charge 2.99 on HistData (2016 to March 2025) and 2.53 on Dukascopy (2021 to May 2026).</>,
+            <><strong>The test I wrote down first pooled NAS100 with US500, and it missed the bar</strong> (t 2.38). US500 on its own has lost money in the last two years. On the corrected spread it would miss by more. Picking NAS100 alone after seeing that is hindsight, so I count it as a candidate, not a pass.</>,
             <><strong>Last two years:</strong> {f.N_REC_MEAN} a session, t {f.N_REC_T}, ahead of {f.N_REC_BEATS} of random histories. Still positive, but weaker than before.</>,
             <><strong>Drawdowns are part of it:</strong> {f.N_MAXDD} at the worst point, and {f.N_LONGDD} days without a new high.</>,
           ]}
@@ -275,7 +300,7 @@ export function Body() {
             ["Entry", "At a bar's close above the 20-bar mean plus 2 standard deviations, with RSI(14) above 70: sell at the next bar's open. Below the mean less 2 standard deviations, with RSI below 30: buy. One trade open per pair."],
             ["Exit", "When price gets back to the 20-bar mean, or after 96 bars. No stop."],
             ["Blocked", "No new trades from 16:30 to 18:00 New York, around the rollover, or before 02:00 server time on a Monday."],
-            ["Costs", "Pepperstone's spread at entry and exit, 0.007% commission per side, and today's swap."],
+            ["Costs", "Pepperstone's spread at entry and exit, 0.007% commission a round trip, and today's swap."],
           ]}
         />
         <H3>The edge has shrunk</H3>
