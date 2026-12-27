@@ -214,8 +214,9 @@ export function Body() {
             }}
           />
         </Fold>
-        <div id="older" className="scroll-mt-[90px]">
-          <Fold title="What changed about the older rule">
+        <Fold title="What changed about the older rule">
+          {/* Inside the fold, so the link at the top of the page opens it. */}
+          <div id="older" className="flex scroll-mt-[150px] flex-col gap-5">
             <P>
               The page first published on 21 December said an earlier Banana rule had cleared its marks on DAX 2011 to 2015, years no test had read. On 27 December I found that
               some of those prices stood an hour late for about three weeks a year. I put the hours right and ran the same test again, once.
@@ -238,8 +239,8 @@ export function Body() {
               earlier Banana tests had already used, it made +0.039R a trade, too little to tell from luck. That is weak evidence against the rule.
             </P>
             <P>The skip filters that page called &quot;in progress&quot; didn&apos;t help either. That test ended on 21 December.</P>
-          </Fold>
-        </div>
+          </div>
+        </Fold>
         <p className="border-t border-q-line pt-5 text-[13px] leading-[1.6] text-q-muted">
           Research on past prices from my own lab. Not advice, not an offer and not a forecast. Trading CFDs carries a high risk of losing money.
         </p>
