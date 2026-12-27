@@ -5,13 +5,14 @@ import { Bullets, Chips, Figure, Glossary, IdeaCards, P, Section, Spec, StatsTab
 // The numbers come from the edge lab's replication runs (hypotheses 117 to 123; tools/mirror/h117.py, h118.py,
 // h119_vwap.py, h120_daily.py, h123_btc.py and rep_chartdata.py); the words are mine.
 const d = raw as unknown as {
-  vwap: { month: string[]; paper: number[]; pepper: number[]; twins: number[]; by_year_pct: Record<string, number> };
+  vwap: { month: string[]; paper: number[]; pepper: number[]; twins: number[]; by_year_points_pct: Record<string, number> };
+  vwap18: { month: string[]; paper: number[]; share: number[]; points: number[] };
   daily: Record<"rsi2" | "ibs" | "tt", { by_year: Record<string, number>; by_market: Record<string, number> }>;
   eurusd: { month: string[]; cum_bp: number[]; years: [string, number, number][] };
 };
 const sign = (x: number, k = 1) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(k);
-const V = d.vwap, E = d.eurusd, TT = d.daily.tt;
-const vYears = Object.keys(V.by_year_pct);
+const V = d.vwap, V18 = d.vwap18, E = d.eurusd, TT = d.daily.tt;
+const vYears = Object.keys(V.by_year_points_pct);
 const ttYears = Object.keys(TT.by_year);
 const eYears = E.years.map(([y]) => y);
 const sealedFrom = eYears.indexOf("2023 H2");
@@ -32,7 +33,7 @@ export const toc = [
   { id: "bitcoin", label: "5. Bitcoin overnight" },
   { id: "contest", label: "6. The AI contest winner" },
   { id: "eurusd", label: "Follow-up: EURUSD mornings" },
-  { id: "next", label: "Still on the list" },
+  { id: "next", label: "What came next" },
   { id: "takeaways", label: "What it teaches" },
 ];
 
@@ -41,8 +42,8 @@ export function Lede() {
     <>
       Papers, blogs and YouTube are full of trading rules with a backtest attached. I took six that publish exact rules and numbers,
       rebuilt each one from its own description, and tested it on my data with a real broker&apos;s costs and the same luck guards I
-      use on my own ideas. One held up: trading the Nasdaq-100 around its VWAP, which made +278% from 2018 to mid-2023 after
-      Pepperstone&apos;s spread. Four made money but not clearly more than luck. The AI contest winner&apos;s book grew, but one of its
+      use on my own ideas. The published figures mostly came out right. The edge didn&apos;t. Trading the Nasdaq-100 around its VWAP
+      loses once the spread is charged properly, which I first got wrong. Four made money but not clearly more than luck. The AI contest winner&apos;s book grew, but one of its
       three legs failed, and its best leg, tested on its own on sealed months the lab had not read, earned almost nothing.
     </>
   );
@@ -51,6 +52,21 @@ export function Lede() {
 export function Body() {
   return (
     <>
+      <div role="note" className="flex flex-col gap-2 rounded-xl border border-q-amber bg-q-card p-[clamp(18px,3vw,28px)]">
+        <strong className="text-[16px] text-q-amber">Corrected on 27 December 2026</strong>
+        <p className="text-[16px] leading-[1.65] text-q-body2">
+          This report first said the VWAP rule held up, at +278% after the spread. I had charged too little for the older years. With the same number of points then as
+          now, it loses about 21%. The VWAP section, the summary and the takeaways are rewritten. None of the other verdicts changes.
+        </p>
+        <p className="text-[16px] leading-[1.65] text-q-body2">
+          The three daily index rules were charged the same way, and I haven&apos;t redone their figures here. They trade far less often, so it matters less: each average comes out about 0.7 bp a trade lower,
+          and Turnaround Tuesday breaks even at about 10 times its costs, not 15.
+        </p>
+        <p className="text-[16px] leading-[1.65] text-q-body2">
+          Some figures may still move a little. I&apos;ve also found that my HistData prices before 2019 are an hour late in the few weeks a year when US and UK clocks are out of step. That touches the daily index
+          rules and the EURUSD mornings from 2016 to 2018. It doesn&apos;t touch the VWAP rule or the sealed months, and I don&apos;t expect a verdict to change.
+        </p>
+      </div>
       <Section id="why" title="Why replicate published strategies">
         <P>
           A published backtest is a claim, not evidence. It usually runs on one data feed, often charges little or nothing for the spread,
@@ -83,15 +99,15 @@ export function Body() {
       <Section title="The verdict, at a glance">
         <Verdict
           items={[
-            { k: "Replicated", v: "1 of 6", n: "VWAP trend on the Nasdaq-100. The other five made money, but none cleared its pass mark: four didn't beat random trades clearly enough, and the contest winner lost on one leg." },
-            { k: "VWAP trend after costs", v: "t 3.32", n: "+278% from 2018 to June 2023 at Pepperstone's spread, t 3.32 by day; t 5.41 against random sides on the same switch times." },
+            { k: "Replicated", v: "0 of 6", n: "The VWAP trend loses once the spread is charged in points. The other five made money, but none cleared its pass mark: four didn't beat random trades clearly enough, and the contest winner lost on one leg." },
+            { k: "VWAP trend after costs", v: "−21%", n: "2018 to June 2023, t −0.30 by day. First published as +278%, on a spread that was too small for the older years." },
             { k: "EURUSD mornings, sealed months", v: "t 0.43", n: "The AI contest's best leg, on 40 sealed months the lab had not read: +0.24 bp a day after costs. Killed." },
           ]}
         />
       </Section>
 
       <Section id="vwap" title="1. VWAP trend on the Nasdaq-100">
-        <Chips items={[{ label: "Replicated", tone: "pass" }, { label: "t 3.32 after costs", tone: "plain" }, { label: "Dead in 2016-17", tone: "fail" }]} />
+        <Chips items={[{ label: "Published figure reproduced", tone: "plain" }, { label: "Loses after costs", tone: "fail" }, { label: "Corrected 27 December", tone: "plain" }]} />
         <P>
           Zarattini and Aziz&apos;s 2024 paper, &quot;VWAP: The Holy Grail for Day Trading Systems&quot;, reports +671% on QQQ from 2018
           to September 2023, a Sharpe ratio of 2.1 and a 9.4% worst drawdown. The rule is simple:
@@ -106,45 +122,43 @@ export function Body() {
         <P>
           On Nasdaq futures with the paper&apos;s fills and costs I got +613%, Sharpe 2.09 and a 10.1% drawdown, close to the published
           figures. Then the honest version: fill at the next bar&apos;s open, and pay Pepperstone&apos;s NAS100 spread on every switch
-          (a reversal pays a full spread). That gave +278%, Sharpe 1.42 and an 11.2% drawdown. The same switch times with a random side
-          lost a little.
+          (a reversal pays a full spread).
+        </P>
+        <P>
+          <strong>What I got wrong.</strong> I took today&apos;s spread as a share of today&apos;s price and used that share on every year. The Nasdaq was around 7,000 in 2018, so
+          the rule paid about a quarter of a point a switch where today it pays about one. That gave +278%. When I later checked how spreads move, on indices they mostly stay the same number of
+          points as the price rises. Charged that way, the same trades lose 21%, with a worst fall of 55%.
         </P>
         <Figure
-          title="The paper's result is real, and the spread takes a big share"
-          sub="Account growth at 1x, compounded month by month from January 2016. 2016-17 is before the paper's window and lost about a fifth after costs; from 2018 the Pepperstone line grows about 3.8 times, the +278% in the text. Random sides shown before costs."
+          title="The paper's result is real, and the spread takes all of it"
+          sub="Account growth at 1x from January 2018 to June 2023, compounded month by month, so the ends differ slightly from the text."
         >
           <RunningLines
             L={{
-              month: V.month,
+              month: V18.month,
               series: [
-                { label: "Paper fills and costs", values: V.paper, tone: "muted" },
-                { label: "Next-bar fills, Pepperstone spread", values: V.pepper, tone: "s1" },
-                { label: "Random sides, same switch times", values: V.twins, tone: "s2" },
+                { label: "Paper fills and costs", values: V18.paper, tone: "muted" },
+                { label: "As first published", values: V18.share, tone: "s2" },
+                { label: "Same points then as now", values: V18.points, tone: "s1" },
               ],
             }}
-            shadeTo="2018-01"
-            shadeLabel="Before the paper's window"
           />
         </Figure>
         <P>
-          After costs it made +10.3 bp a day (15.9 before the spread, 5.6 on it), t 3.32 across 1,383 days, and beat its random twins with
-          t 5.41. It held in both halves of the window and breaks even at 2.8 times Pepperstone&apos;s spread. That meets the pass mark set
-          before the run: above zero with t above 3 by day, beating random sides with t above 3, and above zero in both 2018 to 2020 and 2021
-          to June 2023.
+          Before the spread it makes 15.9 bp a day across 1,383 days. The spread takes 16.9, so even a slightly tighter one would only break even. It still beats random sides on the same switch times, so the
+          signal isn&apos;t empty. It trades about 16 times a day, and that is what sinks it.
         </P>
-        <Figure title="It earns in volatile, trending years and idles in quiet ones" sub="Each year's total after Pepperstone's spread, % of the account at 1x. 2023 is January to June.">
+        <Figure title="2020 to 2022 paid, the other years didn't" sub="Each year's return with the spread in points, compounded, % of the account at 1x. 2016 and 2017 are before the paper's window. 2023 is January to June.">
           <CategoryBars
             labels={vYears}
-            values={vYears.map((y) => V.by_year_pct[y])}
+            values={vYears.map((y) => V.by_year_points_pct[y])}
             unit="%"
-            highlight={vYears.map((_, i) => i).filter((i) => V.by_year_pct[vYears[i]] > 0)}
+            highlight={vYears.map((_, i) => i).filter((i) => V.by_year_points_pct[vYears[i]] > 0)}
           />
         </Figure>
         <P>
-          The weak spots matter. In 2016 and 2017, before the paper&apos;s window, it made nothing before costs and lost 21% after them.
-          2019 was flat. It trades so often that the spread takes about a third of what it earns, so it only works on a tight NAS100 or
-          Nasdaq futures price. Before anyone trades it, it gets one read of the sealed months since July 2023 and a check on a second
-          data feed.
+          I have no record of what Pepperstone charged before July 2023, so the older years are an estimate, and the truth could sit between the two lines. A rule whose result
+          depends on that estimate hasn&apos;t held up.
         </P>
       </Section>
 
@@ -304,7 +318,7 @@ export function Body() {
       <Section title="Every claim I tested">
         <IdeaCards
           items={[
-            { title: "VWAP trend, Nasdaq-100", data: "NQ futures, 2018 to June 2023", stats: [["After costs", "+278%"], ["t", "3.32"], ["vs twins", "5.41"]], verdict: "Replicated", pass: true },
+            { title: "VWAP trend, Nasdaq-100", data: "NQ futures, 2018 to June 2023", stats: [["After costs", "−21%"], ["t", "−0.30"], ["First published", "+278%"]], verdict: "Not replicated" },
             { title: "Connors RSI(2)", data: "Five indices, 2016 to June 2023", stats: [["Trades", "135"], ["Per trade", "+33.0 bp"], ["vs twins", "1.71"]], verdict: "Not replicated" },
             { title: "Internal Bar Strength", data: "Five indices, 2016 to June 2023", stats: [["Trades", "1,628"], ["Per trade", "+5.3 bp"], ["vs twins", "1.64"]], verdict: "Not replicated" },
             { title: "Turnaround Tuesday", data: "Five indices, 2016 to June 2023", stats: [["Trades", "747"], ["Per trade", "+24.4 bp"], ["vs twins", "2.65"]], verdict: "Not replicated" },
@@ -315,20 +329,19 @@ export function Body() {
         />
       </Section>
 
-      <Section id="next" title="Still on the list">
+      <Section id="next" title="What came next">
         <P>
-          The shortlist has four more claims with rules exact enough to test: the half hour after the US crude oil inventory report, the
-          days of big economic announcements (jobs, inflation and Fed days), Bitcoin futures&apos; weekend gaps filling, and ICT&apos;s
-          &quot;Silver Bullet&quot; on the Nasdaq. They&apos;ll get the same treatment, and the results will go here whichever way they fall.
+          Oil inventories, big news days, Bitcoin&apos;s weekend gaps and the Silver Bullet were next on the list. They&apos;re tested now, with more
+          famous rules beside them, and the results will go here whichever way they fell.
         </P>
       </Section>
 
       <Section id="takeaways" title="What it teaches">
         <Bullets
           items={[
-            <><strong>Most published figures reproduce.</strong> All six made money on my data, and the VWAP and Bitcoin rules came close to their authors&apos; numbers. The trouble is rarely the arithmetic.</>,
+            <><strong>Most published figures reproduce.</strong> Five of the six made money on my data after costs, and the VWAP and Bitcoin rules came close to their authors&apos; numbers. The trouble is rarely the arithmetic.</>,
             <><strong>Making money isn&apos;t the same as having an edge.</strong> Indices and Bitcoin rose in these years. A rule that buys them often makes money for that reason alone, and only random twins show how much of the result is the rule.</>,
-            <><strong>Charge the real spread.</strong> The VWAP rule lost more than half its paper return to Pepperstone&apos;s spread and next-bar fills, and the EURUSD short lost nearly all of its sealed-month gain to commission.</>,
+            <><strong>Charge the real spread.</strong> The VWAP rule lost its whole paper return to the spread, and I missed it the first time by charging older years too little. The EURUSD short lost nearly all of its sealed-month gain to commission.</>,
             <><strong>Years someone chose on don&apos;t judge.</strong> The EURUSD short looked like t 4.3 on 2016 to mid-2023, years already looked at, and was t 0.4 on the sealed months after them. That is why the lab keeps sealed months and spends them once.</>,
           ]}
         />
