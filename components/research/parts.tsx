@@ -248,3 +248,34 @@ export function IdeaCards({ items }: { items: { title: string; data: string; sta
     </div>
   );
 }
+
+// The opening of every study: a label, then what was learned, one line a thing, before any method.
+export function Lessons({ title, tone, items }: { title: string; tone: "pass" | "fail" | "plain"; items: { did: string; text: ReactNode }[] }) {
+  const bar = { pass: "border-q-green", fail: "border-q-rose", plain: "border-q-edge2" }[tone];
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="text-[15px] font-bold tracking-[-0.01em] text-q-fg">{title}</h3>
+      <ul className="flex flex-col gap-3">
+        {items.map((x) => (
+          <li key={x.did} className={`border-l-2 pl-4 ${bar}`}>
+            <span className="block text-[17.5px] font-bold leading-[1.35] tracking-[-0.015em] text-q-fg">{x.did}</span>
+            <span className="mt-0.5 block text-[15.5px] leading-[1.6] text-q-body2">{x.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Method and full tables, shut until asked for.
+export function Fold({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group rounded-xl border border-q-edge bg-q-card">
+      <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-[clamp(14px,2vw,20px)] text-[16px] font-bold text-q-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-q-blue [&::-webkit-details-marker]:hidden">
+        {title}
+        <span aria-hidden className="font-mono text-q-muted transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
+      </summary>
+      <div className="flex flex-col gap-5 px-[clamp(14px,2vw,20px)] pb-5">{children}</div>
+    </details>
+  );
+}

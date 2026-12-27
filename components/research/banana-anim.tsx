@@ -119,7 +119,7 @@ export function EquityRace({ D }: { D: EquityData }) {
   }, 5000, [], true);
   return (
     <div className="flex flex-col gap-3">
-      <svg ref={ref} width="100%" role="img" aria-label="Running total of 1,029 trades from 2011 to 2015 rising to 145R after costs, against about 16R for random entries" className="block" />
+      <svg ref={ref} width="100%" role="img" aria-label="Running total of 1,013 trades from 2011 to 2015 rising to 133R after costs, against about 20R for random entries" className="block" />
       <div><Replay onClick={play} /></div>
     </div>
   );
@@ -127,12 +127,11 @@ export function EquityRace({ D }: { D: EquityData }) {
 
 export type Trade = {
   side: string; day: string; entry_t: string; exit_t: string; bars: number[][];
-  te: number; tx: number; tbe: number | null; entry: number; sl: number; tp: number; exit: number; r: number; why: string;
+  te: number; tx: number; tbe: number | null; entry: number; sl: number; exit: number; r: number; why: string;
 };
 
-const names = ["10R target", "Day-end winner", "Break-even scratch", "Full loss"];
-
-export function TradeReplay({ trades }: { trades: Trade[] }) {
+// Times in the data are already the clock the page shows. `names` are the buttons, one a trade.
+export function TradeReplay({ trades, names, clock }: { trades: Trade[]; names: string[]; clock: string }) {
   const [cur, setCur] = useState(0);
   const [cap, setCap] = useState("");
   const [ref, play] = useAnim((svg, k) => {
@@ -142,8 +141,7 @@ export function TradeReplay({ trades }: { trades: Trade[] }) {
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("height", String(H));
     const bs = e.bars, n = bs.length;
-    let lo = Math.min(...bs.map((b) => b[3]), e.sl), hi = Math.max(...bs.map((b) => b[2]));
-    if (e.why === "target") { if (e.side === "buy") hi = Math.max(hi, e.tp); else lo = Math.min(lo, e.tp); }
+    let lo = Math.min(...bs.map((b) => b[3]), e.sl), hi = Math.max(...bs.map((b) => b[2]), e.sl);
     const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
     const cw = (W - L - R) / n, X = (i: number) => L + cw * (i + 0.5), Y = (v: number) => T + ((hi - v) / (hi - lo)) * (H - T - B);
     const t0 = bs[0][0], xi = (t: number) => (t - t0) / 300;
@@ -167,28 +165,26 @@ export function TradeReplay({ trades }: { trades: Trade[] }) {
       const beOn = e.tbe !== null && now > e.tbe, xb = e.tbe !== null ? X(xi(e.tbe)) : xEnd;
       el("line", { x1: xe, x2: xEnd, y1: Y(e.entry), y2: Y(e.entry), stroke: C.s1, "stroke-width": 2 }, svg);
       el("line", { x1: xe, x2: beOn ? xb : xEnd, y1: Y(e.sl), y2: Y(e.sl), stroke: C.dn, "stroke-width": 2, "stroke-dasharray": "6 4" }, svg);
-      if (e.tp <= hi && e.tp >= lo) el("line", { x1: xe, x2: xEnd, y1: Y(e.tp), y2: Y(e.tp), stroke: C.up, "stroke-width": 1.5, "stroke-dasharray": "3 4" }, svg);
       if (beOn) {
         const off = e.side === "buy" ? 3 : -3;
         el("line", { x1: xb, x2: xb, y1: Y(e.sl), y2: Y(e.entry) + off, stroke: C.fg, "stroke-width": 1.4 }, svg);
         el("line", { x1: xb, x2: xEnd, y1: Y(e.entry) + off, y2: Y(e.entry) + off, stroke: C.fg, "stroke-width": 2 }, svg);
       }
       tx(svg, xe + 4, Y(e.entry) + (e.side === "buy" ? -8 : 16), (e.side === "buy" ? "Buy " : "Sell ") + e.entry.toFixed(1), { fill: C.s1, stroke: C.card, "stroke-width": 4, "paint-order": "stroke" });
-      msg = `${e.side === "buy" ? "Long" : "Short"} from ${e.entry.toFixed(1)} at ${e.entry_t} UTC, stop ${e.sl.toFixed(1)}: 1R is ${Math.abs(e.entry - e.sl).toFixed(1)} points.`;
+      msg = `${e.side === "buy" ? "Long" : "Short"} from ${e.entry.toFixed(1)} at ${e.entry_t}, stop ${e.sl.toFixed(1)}: 1R is ${Math.abs(e.entry - e.sl).toFixed(1)} points.`;
       if (beOn) msg = "+1R reached: the stop moves to the entry price, so a return to entry now costs about nothing.";
       if (now > e.tx) {
         const r = e.r, col = r > 0 ? C.up : r < 0 ? C.dn : C.fg, xx = X(xi(e.tx));
         el("circle", { cx: xx, cy: Y(e.exit), r: 7, fill: "none", stroke: col, "stroke-width": 2.5 }, svg);
-        tx(svg, Math.min(xx + 10, W - 64), Y(e.exit) + (e.side === "sell" ? 18 : -10), sgn(r, 2) + "R", { fill: col, "font-size": 14 });
+        tx(svg, Math.min(xx + 10, W - 64), Y(e.exit) + (e.side === "sell" ? 18 : -10), sgn(r, 2) + "R", { fill: col, "font-size": 14, stroke: C.card, "stroke-width": 4, "paint-order": "stroke" });
         const why: Record<string, string> = {
-          target: "The 10R target is hit.",
-          "day end": "17:30 Frankfurt: closed at the day end.",
-          stop: r === 0 ? "Price comes back to the moved stop: out at break-even, about 0R." : "The first stop is hit: a full loss.",
+          close_position: "17:30 Frankfurt: closed at the end of the day.",
+          sl: r > 0.05 ? "Price turns back and the trailing stop closes it." : r > -0.05 ? "Price comes back to the moved stop: out at break-even, about 0R." : "The first stop is hit: a full loss.",
         };
-        msg = `${why[e.why]} Exit ${e.exit.toFixed(1)} at ${e.exit_t} UTC, ${sgn(r, 2)}R.`;
+        msg = `${why[e.why]} Exit ${e.exit.toFixed(1)} at ${e.exit_t}, ${sgn(r, 2)}R.`;
       }
     }
-    tx(svg, L + 4, 12, `${e.day}, 5-minute DAX, times UTC`, { fill: C.fg });
+    tx(svg, L + 4, 12, `${e.day}, 5-minute, ${clock}`, { fill: C.fg });
     setCap(msg);
   }, 5000, [cur]);
   const pick = (i: number) => {
